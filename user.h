@@ -9,6 +9,7 @@ private:
     std::string password_hash;
 
 public:
+    User();
     User(const std::string& uname, const std::string& raw_password);
 
     std::string getUsername() const;
@@ -19,3 +20,4 @@ public:
     static User loadFromFile(const std::string& uname);
     void saveToFile() const;
 };
+#endif
