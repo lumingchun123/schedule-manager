@@ -97,6 +97,16 @@ bool TaskManager::isUnique(const Task& task){//遍历list，先比较任务名�
     return true;
 }
 
+void voice2task(const string& voice_file){//根据传入的音频文件的内容，向队列里添加一个task对象
+    Task t;
+    system("whisper ./data/chinese2.mp3 --language Chinese --model large --output_format txt");
+    system("")
+
+}
+
+
+
+
 string TaskManager::getDate(const string& time){
     string date;
     string hm;//hm == hour&minute

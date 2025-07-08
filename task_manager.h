@@ -22,6 +22,7 @@ public:
     void saveToFile() const;
 
     bool isUnique(const Task& task);
+    void voice2task(const std::string& voice_file);//根据传入的音频文件的内容，向队列里添加一个task对象
     std::string getDate(const std::string& time);
     std::string getTime(const std::string& time);
 };
