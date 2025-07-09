@@ -39,9 +39,9 @@ public:
     std::string getId() const;
     std::string getStartTime() const;
     std::string getName() const;
-
+    std::string getReminderTime() const;
     std::string toString() const;
     std::string serialize() const;
     static Task deserialize(const std::string& line);
 };
-#endif  TASK_H
+#endif

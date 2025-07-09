@@ -31,7 +31,7 @@ string User::hashPassword(const string& raw_password){return myhash(raw_password
 User User::loadFromFile(const string& uname){
     User current_user;
     bool found_flag = 0;//我们要去做一个查找
-    ifstream fin("users.txt");
+    ifstream fin("./data/users.txt");
     while (fin >> current_user.username >> current_user.password_hash){
         if (current_user.username == uname) {found_flag = true; break;}
     }
@@ -47,18 +47,10 @@ User User::loadFromFile(const string& uname){
     }
 }
 void User::saveToFile() const {
-    ofstream myfile("users.txt");
+    ofstream myfile("./data/users.txt");
     myfile << this->username << " " << this->password_hash << endl;
     myfile.close();
 }
 
 
 
-
-int main(){
-    User myuser = User("lumingchun", "xl123459");
-    cout << myuser.verifyPassword("xl123459");
-    myuser.saveToFile();
-
-    return 0;
-}

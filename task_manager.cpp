@@ -1,5 +1,5 @@
-#include "task_manager.h"
 #include "task.h"
+#include "task_manager.h"
 #include <string>
 #include <vector>
 #include <fstream>
@@ -10,6 +10,41 @@
 
 using namespace std;
 
+string getCurrentTime(){//返回我们要的标准化输出：Y-MM-DD HH:MM
+
+    auto now = std::chrono::system_clock::now();
+
+    // 转换为 time_t 类型
+    std::time_t now_time_t = std::chrono::system_clock::to_time_t(now);
+
+    // 转换为 tm 结构体（本地时间）
+    std::tm local_tm = *std::localtime(&now_time_t);
+
+    // 用字符串流格式化输出
+    std::ostringstream oss;
+    oss << std::put_time(&local_tm, "%Y-%m-%d %H:%M");
+
+    return oss.str();
+}
+string getDate(const string& time){//从start_time里把date和time分开来
+    string date;
+    string hm;//hm == hour&minute
+    istringstream iss(time);//因为我们的时间是以空格的方式分开了日期和时间，这里我们转化为string输入流，方便读取；
+    iss >> date >> hm;
+    return date;
+
+}
+
+string getTime(const string& time){
+    string date;
+    string hm;
+    istringstream iss(time);
+    iss >> date >> hm;
+    return hm;
+}
+
+
+
 //定义一个小函数来排序
 vector<Task> rankByTime(vector<Task> task_list){//根据时间的先后顺序对tasklist里的东西做排序
     int n = task_list.size();
@@ -17,8 +52,8 @@ vector<Task> rankByTime(vector<Task> task_list){//根据时间的先后顺序对
         for (int i = 0; i < n - 1; ++i) {
             bool swapped = false;                
             for (int j = 0; j < n - 1 - i; ++j) {
-                string time1 = task_list[j].reminder_time.getTime();
-                string time2 = task_list[j+1].reminder_time.getTime();
+                string time1 = getTime(task_list[j].getReminderTime());
+                string time2 = getTime(task_list[j+1].getReminderTime());
                 if (time1 < time2) {                    
                     swap(task_list[j], task_list[j + 1]);
                     swapped = true;
@@ -41,7 +76,7 @@ bool TaskManager::addTask(const Task& task){//todo:新建一个task对象，push
 
 bool TaskManager::deleteTask(const string& task_id){//todo:遍历一遍任务队列，把目标id删掉，返回相应的bool值,**我觉得这里的存储方式应该是覆盖存储**
     for (int i=0;i<this->task_list.size();i++){
-        if (this->task_list[i].id == task_id){
+        if (this->task_list[i].getId() == task_id){
             this->task_list.erase(task_list.begin()+i);
             saveToFile();
             return true;//因为id是唯一的，我们直接在这里做返回
@@ -53,7 +88,7 @@ bool TaskManager::deleteTask(const string& task_id){//todo:遍历一遍任务队
 vector<Task> TaskManager::getTasksByDate(const string& date){//todo:在任务队列里查找那些具有目标日期的；返回一个存结果的vector;结果最好是排过序的，按照时间
     vector<Task> result;
     for (int i=0;i<this->task_list.size();i++){
-        if (this->task_list[i].reminder_time.getDate() == date){
+        if (getDate(this->task_list[i].getReminderTime()) == date){
             result.push_back(task_list[i]);
         }
     }
@@ -63,15 +98,16 @@ vector<Task> TaskManager::getTasksByDate(const string& date){//todo:在任务队
 
 void TaskManager::showAllTasks() const{//todo:打印所有任务
     for (int i=0;i<task_list.size();i++){
-        cout << task_list[i].id << task_list[i].name << " " << task_list[i].start_time << " " << task_list[i].reminder_time << endl;
+        cout << task_list[i].getId() << " " << task_list[i].getName() << " " << task_list[i].getStartTime() << " " << task_list[i].getReminderTime() << endl;
     }
 }
 
 void TaskManager::loadFromFile(){//todo:把username和"_tasks.txt"拼接成一个文件名，读取这个用户的所有任务，存到类的属性里面,如果没有这个文件的话创建一个
-    ofstream check_file(this->username+"_tasks.txt", ios::app);//如果文件存在的话，app模式保证不会覆盖掉原文件；如果文件不存在的话，它就会创建一个
+    ofstream check_file("./data/"+this->username+"_tasks.txt", ios::app);//如果文件存在的话，app模式保证不会覆盖掉原文件；如果文件不存在的话，它就会创建一个
     check_file.close();
-    ifstream fin(this->username+"_tasks.txt")
+    ifstream fin("./data/"+this->username+"_tasks.txt");
     Task t;
+    string line;
     if (fin){
         while(getline(fin, line)){//按行读入并加载
             t = Task::deserialize(line);
@@ -82,7 +118,7 @@ void TaskManager::loadFromFile(){//todo:把username和"_tasks.txt"拼接成一�
 }
 
 void TaskManager::saveToFile() const{
-    ofstream fout(this->username+"_tasks.txt");
+    ofstream fout("./data/"+this->username+"_tasks.txt");
     string line;
     for (int i=0;i<this->task_list.size();i++){
         line = task_list[i].serialize();
@@ -93,15 +129,15 @@ void TaskManager::saveToFile() const{
 
 bool TaskManager::isUnique(const Task& task){//遍历list，先比较任务名，如果任务名相同再比较开始时间，如果都相同则返回否
     for (int i=0;i<this->task_list.size();i++){
-        if (this->task_list[i].name == task.name){
-            if (this->task_list[i].start_time == task.start_time) return false;
+        if (this->task_list[i].getName() == task.getName()){
+            if (this->task_list[i].getStartTime() == task.getStartTime()) return false;
             return true;
         } 
     }
     return true;
 }
 
-void voice2task(const string& voice_file){//根据传入的音频文件的内容，向队列里添加一个task对象
+void TaskManager::voice2task(const string& voice_file){//根据传入的音频文件的内容，向队列里添加一个task对象
     Task t;
     string cmd_raw;
     string cmd_parsed;
@@ -111,51 +147,18 @@ void voice2task(const string& voice_file){//根据传入的音频文件的内容
         fin >> cmd_raw;
     }
     fin.close();
-    system("python ./cmd_parser.py "+cmd_raw+" "+getCurrentTime());
-    ifstream fin("./data/cmd_parsed.txt");
-    if (fin){
-        fin >> cmd_parsed;
+    string parser_prompt = "python ./cmd_parser.py "+cmd_raw+" "+getCurrentTime();
+    system(parser_prompt.c_str());//这里这个system不能直接把string对象传进去，所以加了一步转换
+    ifstream fin2("./data/cmd_parsed.txt");
+    if (fin2){
+        fin2 >> cmd_parsed;
     }
     t = Task::deserialize(cmd_parsed);
-    this->task_list.push_back(t);
+    task_list.push_back(t);
     
 
 }
 
-string getCurrentTime(){//返回我们要的标准化输出：Y-MM-DD HH:MM
-
-    auto now = std::chrono::system_clock::now();
-
-    // 转换为 time_t 类型
-    std::time_t now_time_t = std::chrono::system_clock::to_time_t(now);
-
-    // 转换为 tm 结构体（本地时间）
-    std::tm local_tm = *std::localtime(&now_time_t);
-
-    // 用字符串流格式化输出
-    std::ostringstream oss;
-    oss << std::put_time(&local_tm, "%Y-%m-%d %H:%M");
-
-    return oss.str();
-}
 
 
-
-
-string TaskManager::getDate(const string& time){//从start_time里把date和time分开来
-    string date;
-    string hm;//hm == hour&minute
-    istringstream iss(time);//因为我们的时间是以空格的方式分开了日期和时间，这里我们转化为string输入流，方便读取；
-    iss >> date >> hm;
-    return date;
-
-}
-
-string TaskManager::getTime(const string& time){
-    string date;
-    string hm;
-    istringstream iss(time);
-    iss >> date >> hm;
-    return hm;
-}
 

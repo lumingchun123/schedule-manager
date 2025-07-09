@@ -1,5 +1,5 @@
 #include"task.h"
-#include"taskmanager.h"
+#include"task_manager.h"
 #include"crypto.h"
 using namespace std;
 string priorityToString(Priority p) { //将优先级转换为字符串
@@ -52,15 +52,18 @@ string Task::getStartTime() const {
 string Task::getName() const {
     return name;
 }
+string Task::getReminderTime() const {
+    return reminder_time;
+}
 string Task::toString() const { //打印任务信息
-    string ss;
-    ss = "ID: " + id + "\n"
-         + "Name: " + name + "\n"
-         + "Start Time: " + start_time + "\n"
-         + "Priority: " + priorityToString(priority) + "\n"
-         + "Category: " + categoryToString(category) + "\n"
-         + "Reminder Time: " + reminder_time;
-    return ss;
+    std::ostringstream ss;
+    ss << "ID: "          << id << '\n'
+       << "Name: "        << name << '\n'
+       << "Start Time: "  << start_time << '\n'
+       << "Priority: "    << priorityToString(priority) << '\n'
+       << "Category: "    << categoryToString(category) << '\n'
+       << "Reminder Time: " << reminder_time;
+    return ss.str();
 }
 string Task::serialize() const { //将任务序列化为字符串
     string ss;

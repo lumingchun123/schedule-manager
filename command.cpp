@@ -77,7 +77,7 @@ void CommandHandler::executeCommand(User& user, TaskManager& tm, vector<string>&
         tm.showAllTasks();
     } else if (command == "showdate") {//按照日期显示任务
         if (token.size() < 2) {
-            cout << "Usage: showdate <date>" << endl;
+            cout << "Usage: showdate <date>(Y-MM-DD)" << endl;
             return;
         }
         string date = token[1];
