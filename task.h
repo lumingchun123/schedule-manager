@@ -1,0 +1,47 @@
+#ifndef TASK_H
+#define TASK_H
+#include <string>
+#include <vector>
+#include <sstream>
+#include <ctime>
+#include <iomanip>
+#include <iostream>
+#include "user.h"
+enum class Priority {
+    LOW,
+    MEDIUM,
+    HIGH
+};
+enum class Category {
+    WORK,
+    PERSONAL,
+    STUDY,
+    HEALTH,
+    OTHER
+};
+std::string priorityToString(Priority p);
+std::string categoryToString(Category c);
+Priority stringToPriority(const std::string& str) ;
+Category stringToCategory(const std::string& str) ;
+class Task {
+private:
+    std::string id;
+    std::string name;
+    std::string start_time;      // 使用 ISO 格式：YYYY-MM-DD HH:MM
+    std::string reminder_time;
+
+public:
+    Priority priority = Priority::MEDIUM;
+    Category category = Category::OTHER;
+    Task(); // 默认构造，供语音识别等调用
+    Task(std::string name, std::string start_time, std::string reminder_time);
+
+    std::string getId() const;
+    std::string getStartTime() const;
+    std::string getName() const;
+
+    std::string toString() const;
+    std::string serialize() const;
+    static Task deserialize(const std::string& line);
+};
+#endif  TASK_H

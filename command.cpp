@@ -1,0 +1,96 @@
+#include "command.h"
+using namespace std;
+void CommandHandler::showHelp() {
+    cout << "This is a help message." << endl; // !!!NOT FINISHED
+}
+void CommandHandler::runShellMode(User& user, TaskManager& tm) {
+    cout << "Welcome to the task management shell!" << endl;
+    cout << "Type 'help' for a list of commands." << endl;
+    string command;
+    while (true) {
+        cout << user.getUsername() << "> ";
+        getline(cin,command); // 读取一行命令
+        if (command.empty()) { // 如果输入为空，提示重新输入
+            cout << "No command entered. Please try again." << endl;
+            continue;
+        }
+        if (command == "exit") { // 退出命令行，自动保存。
+            cout << "Exiting shell mode. Changes have been automatically saved." << endl;
+            tm.saveToFile();
+            return ; 
+        }
+        vector<string> tokens;
+        stringstream ss(command); // 使用 stringstream 分割命令
+        string tmp;
+        while (ss >> tmp) {
+            tokens.push_back(tmp);
+        } //读取命令，分段保存并进入执行。
+        executeCommand(user, tm, tokens);
+    }
+}
+void CommandHandler::executeCommand(User& user, TaskManager& tm, vector<string>& token) {
+    if (token.empty()) {
+        cout << "No command entered." << endl;
+        return;
+    }
+    string command = token[0];
+    if (command == "help") {
+        showHelp();
+    } else if (command == "add") { //添加任务
+        if (token.size() < 4) {
+            cout << "Usage: add <task_name> <start_time> <reminder_time>" << endl;
+            cout << "Priority and Category settings are optional." << endl;
+            cout << "Example: add Task Name' '2023-10-01 10:00' '2023-10-01 09:00' HIGH WORK" << endl;
+            return;
+        }
+        string input;
+        string name = token[1]; // 任务名称
+        string start_time = token[2]; // 任务开始时间
+        string reminder_time = token[3]; // 任务提醒时间
+       Task task(name, start_time, reminder_time); // 创建任务对象
+        if ( !token[4].empty()){
+            task.priority = stringToPriority(token[4]); // 设置任务优先级
+        }
+        if ( !token[5].empty()) {
+            task.category = stringToCategory(token[5]); // 设置任务类别
+        }
+        if (!tm.isUnique(task)) {//处理相同任务冲突   
+            //！！！（等待taskmanager.h实现）
+            cout << "Task with the same ID already exists." << endl;
+            return;}
+        if (tm.addTask(task)) {
+            cout << "Task added successfully." << endl;
+        } else {
+            cout << "Failed to add task." << endl;
+        }
+    } else if (command == "delete") { //删除任务
+        if (token.size() < 2) {
+            cout << "Usage: delete <task_id>" << endl;
+            return;
+        }
+        if (tm.deleteTask(token[1])) {
+            cout << "Task deleted successfully." << endl;
+        } else {
+            cout << "Failed to delete task." << endl;
+        }
+    } else if (command == "showall") {
+        tm.showAllTasks();
+    } else if (command == "showdate") {//按照日期显示任务
+        if (token.size() < 2) {
+            cout << "Usage: showdate <date>" << endl;
+            return;
+        }
+        string date = token[1];
+        vector<Task> tasks = tm.getTasksByDate(date);
+        if (tasks.empty()) {
+            cout << "No tasks found for date: " << date << endl;
+        } else {
+            for (Task task : tasks) { //遍历tasks容器并输出对应的任务信息
+                cout << task.toString() << endl;
+            }
+        }
+    } 
+    else {
+        cout << "Unknown command: " << command << endl;
+    }
+}

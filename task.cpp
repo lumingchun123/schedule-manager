@@ -1,0 +1,91 @@
+#include"task.h"
+#include"taskmanager.h"
+#include"crypto.h"
+using namespace std;
+string priorityToString(Priority p) { //将优先级转换为字符串
+    switch (p) {
+        case Priority::LOW: return "Low";
+        case Priority::MEDIUM: return "Medium";
+        case Priority::HIGH: return "High";
+        default: return "Unknown";
+    }
+}
+string categoryToString(Category c) { //将类别转换为字符串
+    switch (c) {
+        case Category::WORK: return "Work";
+        case Category::PERSONAL: return "Personal";
+        case Category::STUDY: return "Study";
+        case Category::HEALTH: return "Health";
+        case Category::OTHER: return "Other";
+        default: return "Unknown";
+    }
+}
+Priority stringToPriority(const string& str) { //将字符串转换为优先级枚举
+    if (str == "Low") return Priority::LOW;
+    if (str == "Medium") return Priority::MEDIUM;
+    if (str == "High") return Priority::HIGH;
+    return Priority::MEDIUM; // 默认返回中等优先级
+}
+Category stringToCategory(const string& str) { //将字符串转换为类别枚举
+    if (str == "Work") return Category::WORK;
+    if (str == "Personal") return Category::PERSONAL;
+    if (str == "Study") return Category::STUDY;
+    if (str == "Health") return Category::HEALTH;
+    return Category::OTHER; // 默认返回其他类别
+}
+Task::Task() {
+    // 默认构造函数
+}
+Task::Task(string name, string start_time, string reminder_time)
+    : name(name), start_time(start_time), reminder_time(reminder_time) { //三参数构造函数
+    priority = Priority::MEDIUM;
+    category = Category::OTHER;// 使用默认优先级和类别
+    id=myhash(name + start_time); // 生成唯一ID
+}
+
+string Task::getId() const {
+    return id;
+}
+string Task::getStartTime() const {
+    return start_time;
+}
+string Task::getName() const {
+    return name;
+}
+string Task::toString() const { //打印任务信息
+    string ss;
+    ss = "ID: " + id + "\n"
+         + "Name: " + name + "\n"
+         + "Start Time: " + start_time + "\n"
+         + "Priority: " + priorityToString(priority) + "\n"
+         + "Category: " + categoryToString(category) + "\n"
+         + "Reminder Time: " + reminder_time;
+    return ss;
+}
+string Task::serialize() const { //将任务序列化为字符串
+    string ss;
+    ss = id+ name + "," + start_time + ","  + reminder_time+ ","
+            + to_string(static_cast<int>(priority)) + "," // 将 Priority 转换为整数
+            + to_string(static_cast<int>(category)) ;// 将 Category 转换为整数
+    return ss;
+}
+Task Task::deserialize(const string& line) { //从字符串读取任务
+    stringstream ss(line); // 使用 stringstream 解析字符串
+    Task task;
+    vector<string> tokens;
+    string token;
+    while (getline(ss, token, ',')) { // 按逗号分割
+        tokens.push_back(token);
+    }
+    if (tokens.size() < 5) { // 检查是否有足够的字段
+        cerr << "Invalid task format." << endl;
+        return task; // 返回一个空任务
+    }
+    task.id = tokens[0];
+    task.name = tokens[1];
+    task.start_time = tokens[2];
+    task.reminder_time = tokens[3];
+    task.priority = stringToPriority(tokens[4]); // 将字符串转换为枚举类型
+    task.category = stringToCategory(tokens[5]); // 将字符串转换为枚举类型
+    return task; // 返回解析后的任务对象
+}
