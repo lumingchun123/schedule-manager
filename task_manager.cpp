@@ -3,6 +3,10 @@
 #include <string>
 #include <vector>
 #include <fstream>
+#include <sstream>
+#include <iomanip>
+#include <chrono>
+#include <ctime>
 
 using namespace std;
 
@@ -59,7 +63,7 @@ vector<Task> TaskManager::getTasksByDate(const string& date){//todo:在任务队
 
 void TaskManager::showAllTasks() const{//todo:打印所有任务
     for (int i=0;i<task_list.size();i++){
-        cout << task_list[i].name << " " << task_list[i].start_time << " " << task_list[i].reminder_time << endl;
+        cout << task_list[i].id << task_list[i].name << " " << task_list[i].start_time << " " << task_list[i].reminder_time << endl;
     }
 }
 
@@ -99,15 +103,46 @@ bool TaskManager::isUnique(const Task& task){//遍历list，先比较任务名�
 
 void voice2task(const string& voice_file){//根据传入的音频文件的内容，向队列里添加一个task对象
     Task t;
-    system("whisper ./data/chinese2.mp3 --language Chinese --model large --output_format txt");
-    system("")
+    string cmd_raw;
+    string cmd_parsed;
+    system("whisper ./data/cmd_raw.mp3 --language Chinese --model large --output_format txt");
+    ifstream fin("./data/cmd_raw.txt");
+    if (fin){
+        fin >> cmd_raw;
+    }
+    fin.close();
+    system("python ./cmd_parser.py "+cmd_raw+" "+getCurrentTime());
+    ifstream fin("./data/cmd_parsed.txt");
+    if (fin){
+        fin >> cmd_parsed;
+    }
+    t = Task::deserialize(cmd_parsed);
+    this->task_list.push_back(t);
+    
 
+}
+
+string getCurrentTime(){//返回我们要的标准化输出：Y-MM-DD HH:MM
+
+    auto now = std::chrono::system_clock::now();
+
+    // 转换为 time_t 类型
+    std::time_t now_time_t = std::chrono::system_clock::to_time_t(now);
+
+    // 转换为 tm 结构体（本地时间）
+    std::tm local_tm = *std::localtime(&now_time_t);
+
+    // 用字符串流格式化输出
+    std::ostringstream oss;
+    oss << std::put_time(&local_tm, "%Y-%m-%d %H:%M");
+
+    return oss.str();
 }
 
 
 
 
-string TaskManager::getDate(const string& time){
+string TaskManager::getDate(const string& time){//从start_time里把date和time分开来
     string date;
     string hm;//hm == hour&minute
     istringstream iss(time);//因为我们的时间是以空格的方式分开了日期和时间，这里我们转化为string输入流，方便读取；
