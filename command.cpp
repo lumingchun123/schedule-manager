@@ -1,14 +1,30 @@
 #include "command.h"
 using namespace std;
 void CommandHandler::showHelp() {
-    cout << "This is a help message." << endl; // !!!NOT FINISHED
+    cout << "Available commands:" << endl;
+    cout << "1. add <task_name> <start_time> <reminder_time> [<priority>] [<category>]" << endl;
+    cout << "   - Adds a new task with the specified name, start time, reminder time. Priority and category are optional. " << endl;
+    cout << "   - Priority can be LOW, MEDIUM, or HIGH. Category can be WORK, PERSONAL, STUDY, HEALTH, or OTHER." << endl;
+    cout << "   - Start time and reminder time should be in the format YYYY-MM-DD HH:MM." << endl;
+    cout << "   - Example: add 'Task Name' '2025-07-09 10:00' '2025-07-10 09:00' HIGH WORK" << endl;
+    cout << "2. delete <task_id>" << endl;
+    cout << "   - Deletes the task with the specified ID." << endl;
+    cout << "3. showall" << endl;   
+    cout << "   - Displays all tasks." << endl;
+    cout << "4. showdate <date>" << endl;
+    cout << "   - Displays tasks for the specified date." << endl;
+    cout << "5. help" << endl;
+    cout << "   - Displays this help message." << endl;
+    cout << "6. exit" << endl;
+    cout << "   - Exits the shell mode and saves changes." << endl;
+    return;
 }
 void CommandHandler::runShellMode(User& user, TaskManager& tm) {
     cout << "Welcome to the task management shell!" << endl;
     cout << "Type 'help' for a list of commands." << endl;
     string command;
     while (true) {
-        cout << user.getUsername() << "> ";
+        cout << user.getUsername() << " >>> ";
         getline(cin,command); // 读取一行命令
         if (command.empty()) { // 如果输入为空，提示重新输入
             cout << "No command entered. Please try again." << endl;
@@ -45,14 +61,18 @@ void CommandHandler::executeCommand(User& user, TaskManager& tm, vector<string>&
         }
         string input;
         string name = token[1]; // 任务名称
-        string start_time = token[2]; // 任务开始时间
-        string reminder_time = token[3]; // 任务提醒时间
+        string start_time_date = token[2]; // 任务开始时间
+        string start_time_hm = token[3];
+        string reminder_time_date = token[4];
+        string reminder_time_hm = token[5]; // 任务提醒时间
+        string start_time = start_time_date + " " + start_time_hm;
+        string reminder_time = reminder_time_date + " " +reminder_time_hm;
        Task task(name, start_time, reminder_time); // 创建任务对象
-        if ( !token[4].empty()){
-            task.priority = stringToPriority(token[4]); // 设置任务优先级
+        if ( !token[6].empty()){
+            task.priority = stringToPriority(token[6]); // 设置任务优先级
         }
-        if ( !token[5].empty()) {
-            task.category = stringToCategory(token[5]); // 设置任务类别
+        if ( !token[7].empty()) {
+            task.category = stringToCategory(token[7]); // 设置任务类别
         }
         if (!tm.isUnique(task)) {//处理相同任务冲突   
             //！！！（等待taskmanager.h实现）

@@ -67,7 +67,7 @@ string Task::toString() const { //打印任务信息
 }
 string Task::serialize() const { //将任务序列化为字符串
     string ss;
-    ss = id+ name + "," + start_time + ","  + reminder_time+ ","
+    ss = id + ","+ name + "," + start_time + ","  + reminder_time+ ","
             + to_string(static_cast<int>(priority)) + "," // 将 Priority 转换为整数
             + to_string(static_cast<int>(category)) ;// 将 Category 转换为整数
     return ss;
