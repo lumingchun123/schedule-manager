@@ -16,6 +16,7 @@ private:
     std::vector<Task> task_list;
 
 public:
+    TaskManager();
     TaskManager(const std::string& username);
 
     bool addTask(const Task& task);
@@ -24,7 +25,7 @@ public:
     void showAllTasks() const;
     void loadFromFile();
     void saveToFile() const;
-
+    std::vector<Task> get_task_list() const;
     bool isUnique(const Task& task);
     void voice2task(const std::string& voice_file);//根据传入的音频文件的内容，向队列里添加一个task对象
 };

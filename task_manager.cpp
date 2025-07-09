@@ -64,6 +64,8 @@ vector<Task> rankByTime(vector<Task> task_list){//根据时间的先后顺序对
         return task_list;    
 }
 //实现taskmanager
+TaskManager::TaskManager(){}
+
 TaskManager::TaskManager(const string& username){
     this->username = username;
 }
@@ -94,6 +96,10 @@ vector<Task> TaskManager::getTasksByDate(const string& date){//todo:在任务队
     }
     return rankByTime(result);
     
+}
+
+vector<Task> TaskManager::get_task_list() const{
+    return task_list;
 }
 
 void TaskManager::showAllTasks() const{//todo:打印所有任务

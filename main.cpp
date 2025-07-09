@@ -2,6 +2,7 @@
 #include "user.h"
 #include "command.h"
 #include "task_manager.h"
+#include "reminder.h"
 #include <string>
 #include <iostream>
 
@@ -29,7 +30,10 @@ int main(int argc, char* argv[]){
     tm.loadFromFile();
     
     if (cmd == "run"){
+        Reminder myreminder = Reminder(tm);
+        myreminder.start();
         CommandHandler::runShellMode(user, tm);
+        myreminder.stop();
     }
     else{
         vector<string> args(argv+3, argv+argc);//根据后面的指令读取
