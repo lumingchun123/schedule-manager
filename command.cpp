@@ -17,6 +17,8 @@ void CommandHandler::showHelp() {
     cout << "   - Displays this help message." << endl;
     cout << "6. exit" << endl;
     cout << "   - Exits the shell mode and saves changes." << endl;
+    cout << "7. voicemode <file_name>" << endl;
+    cout << "   - Uses your voice to add a task."<<endl;
     return;
 }
 void CommandHandler::runShellMode(User& user, TaskManager& tm) {
@@ -109,7 +111,11 @@ void CommandHandler::executeCommand(User& user, TaskManager& tm, vector<string>&
                 cout << task.toString() << endl;
             }
         }
-    } 
+    } else if (command == "voicemode"){
+        string file_name = token[1];
+        tm.voice2task(file_name);
+        cout << file_name << " has been successfully added to your task list." << endl;
+    }
     else {
         cout << "Unknown command: " << command << endl;
     }

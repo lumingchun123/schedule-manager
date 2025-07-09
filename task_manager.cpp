@@ -141,7 +141,8 @@ void TaskManager::voice2task(const string& voice_file){//根据传入的音频�
     Task t;
     string cmd_raw;
     string cmd_parsed;
-    system("whisper ./data/cmd_raw.mp3 --language Chinese --model large --output_format txt");
+    string whisper_prompt = "whisper ./data/" + voice_file + " --language Chinese --model large --output_format txt --output_dir ./data";
+    system(whisper_prompt.c_str());
     ifstream fin("./data/cmd_raw.txt");
     if (fin){
         fin >> cmd_raw;
@@ -151,10 +152,11 @@ void TaskManager::voice2task(const string& voice_file){//根据传入的音频�
     system(parser_prompt.c_str());//这里这个system不能直接把string对象传进去，所以加了一步转换
     ifstream fin2("./data/cmd_parsed.txt");
     if (fin2){
-        fin2 >> cmd_parsed;
+        getline(fin2,cmd_parsed);
     }
+    cout<<"cmd_parsed: "<<cmd_parsed<<endl;
     t = Task::deserialize(cmd_parsed);
-    task_list.push_back(t);
+    addTask(t);
     
 
 }
