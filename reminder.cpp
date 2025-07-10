@@ -8,13 +8,14 @@
 using namespace std;
 
 void ring(){
-    while (true){
-        cout<<"\a";
-    }
+        while(true){
+            cout << "\a"; //发出提示音
+            this_thread::sleep_for(chrono::milliseconds(500)); //每隔500毫秒发出一次提示音
+        }
+
 }
 
 Reminder::Reminder(){}
-
 Reminder::Reminder(const TaskManager& taskmanager){
     this->tm = taskmanager;
     this->running = false;

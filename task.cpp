@@ -40,7 +40,7 @@ Task::Task(string name, string start_time, string reminder_time)
     : name(name), start_time(start_time), reminder_time(reminder_time) { //三参数构造函数
     priority = Priority::MEDIUM;
     category = Category::OTHER;// 使用默认优先级和类别
-    id=myhash(name + start_time); // 生成唯一ID
+    id=generateId(name + start_time); // 生成唯一ID
 }
 
 string Task::getId() const {

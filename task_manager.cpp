@@ -10,7 +10,7 @@
 #include <iostream>
 using namespace std;
 
-string getCurrentTime(){//返回我们要的标准化输出：Y-MM-DD HH:MM
+string getCurrentTime(){//返回我们要的标准化输出：YYYY-MM-DD HH:MM
 
     auto now = std::chrono::system_clock::now();
 
@@ -103,6 +103,10 @@ vector<Task> TaskManager::get_task_list() const{
 }
 
 void TaskManager::showAllTasks() const{//todo:打印所有任务
+    if (task_list.empty()){
+        cout << "No tasks available." << endl;
+        return;
+    }
     for (int i=0;i<task_list.size();i++){
         cout << task_list[i].getId() << " " << task_list[i].getName() << " " << task_list[i].getStartTime() << " " << task_list[i].getReminderTime() << endl;
     }

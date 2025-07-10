@@ -16,13 +16,13 @@ int main(int argc, char* argv[]){
             << "  ./myschedule <username> <password> <command> [args]\n";
         return 1;
     }
-    std::string username = argv[1];
-    std::string password = argv[2];
-    std::string cmd = argv[3];
+    string username = argv[1];
+    string password = argv[2];
+    string cmd = argv[3];
     //登录与验证
     User user(username, password);
     if (!user.verifyPassword(password)){
-        cout << "密码错误。" << endl;
+        cout << "Incorrect Password." << endl;
         return 1;
     }
     //根据用户名加载任务管理器

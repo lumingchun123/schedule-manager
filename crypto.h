@@ -4,5 +4,5 @@
 
 
 std::string myhash(const std::string& raw_password);//返回原始密码的SHA256加密后的string
-
+std::string generateId(const std::string& s) ;
 #endif
