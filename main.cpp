@@ -3,9 +3,6 @@
 #include "command.h"
 #include "task_manager.h"
 #include "reminder.h"
-#include <string>
-#include <iostream>
-
 using namespace std;
 
 int main(int argc, char* argv[]){
@@ -30,7 +27,7 @@ int main(int argc, char* argv[]){
     tm.loadFromFile();
     
     if (cmd == "run"){
-        Reminder myreminder = Reminder(tm);
+        Reminder myreminder(&tm);
         myreminder.start();
         CommandHandler::runShellMode(user, tm);
         myreminder.stop();
@@ -39,8 +36,5 @@ int main(int argc, char* argv[]){
         vector<string> args(argv+3, argv+argc);//根据后面的指令读取
         CommandHandler::executeCommand(user, tm, args);
     }
-    
-
-
     return 0;
 }

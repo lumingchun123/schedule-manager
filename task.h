@@ -29,13 +29,14 @@ private:
     std::string name;
     std::string start_time;      // 使用 ISO 格式：YYYY-MM-DD HH:MM
     std::string reminder_time;
-
+    bool reminded=false; // 是否已提醒过
 public:
     Priority priority = Priority::MEDIUM;
     Category category = Category::OTHER;
     Task(); // 默认构造，供语音识别等调用
     Task(std::string name, std::string start_time, std::string reminder_time);
-
+    void setReminded() ;
+    bool getReminded()const ;
     std::string getId() const;
     std::string getStartTime() const;
     std::string getName() const;

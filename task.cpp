@@ -10,6 +10,13 @@ string priorityToString(Priority p) { //将优先级转换为字符串
         default: return "Unknown";
     }
 }
+void Task::setReminded() { //设置提醒状态
+    reminded = true;
+    return;
+}  
+bool Task::getReminded() const { //获取提醒状态
+    return reminded;
+}
 string categoryToString(Category c) { //将类别转换为字符串
     switch (c) {
         case Category::WORK: return "Work";

@@ -1,13 +1,6 @@
 #include "task.h"
 #include "task_manager.h"
-#include <string>
-#include <vector>
-#include <fstream>
-#include <sstream>
-#include <iomanip>
-#include <chrono>
-#include <ctime>
-#include <iostream>
+
 using namespace std;
 
 string getCurrentTime(){//返回我们要的标准化输出：YYYY-MM-DD HH:MM
@@ -69,7 +62,14 @@ TaskManager::TaskManager(){}
 TaskManager::TaskManager(const string& username){
     this->username = username;
 }
+void TaskManager::setReminded(int index){//设置某个任务的提醒状态为已提醒
+    if (index < 0 || index >= this->task_list.size()) {
+        cout << "Index out of range." << endl;
+        return;
+    }
+    this->task_list[index].setReminded();
 
+}
 bool TaskManager::addTask(const Task& task){//todo:新建一个task对象，pushback到队列之后，最后保存到文件里。分情况处理成功/失败，返回相应的bool值
     this->task_list.push_back(task);
     saveToFile();

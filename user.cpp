@@ -1,13 +1,8 @@
 #include "user.h"
 #include "crypto.h"
-#include <fstream>
-#include <iostream>
 using namespace std;
-
-
 string username;
 string password_hash;
-
 
 User::User(){}
 User::User(const string& uname, const string& raw_password){

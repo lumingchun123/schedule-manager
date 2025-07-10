@@ -3,10 +3,13 @@
 #include "task_manager.h"
 #include <thread>
 #include <mutex>
-
+#include <iostream>
+#include <thread>
+#include <vector>
+#include <cstdlib>
 class Reminder{
 private:
-    TaskManager tm;
+    TaskManager* tm;
     bool running;
     std::thread worker;
     void run();
@@ -14,7 +17,7 @@ private:
 public:
     static std::mutex cout_mutex;
     Reminder();
-    Reminder(const TaskManager& taskmanager);
+    Reminder(TaskManager* taskmanager);
     void start();
     void stop();
 

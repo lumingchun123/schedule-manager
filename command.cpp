@@ -67,6 +67,12 @@ void CommandHandler::executeCommand(User& user, TaskManager& tm, vector<string>&
         string start_time_hm = token[3];
         string reminder_time_date = token[4];
         string reminder_time_hm = token[5]; // 任务提醒时间
+        if(reminder_time_date.size() != 10 || reminder_time_date[4] != '-' || reminder_time_date[7] != '-' 
+        || start_time_date.size() != 10 || start_time_date[4] != '-' || start_time_date[7] != '-'
+        || start_time_hm.size() != 5 || start_time_hm[2] != ':' || reminder_time_hm.size() != 5 || reminder_time_hm[2] != ':') {
+            cout << "Invalid time format. Use YYYY-MM-DD." << endl;
+            return;
+        }
         string start_time = start_time_date + " " + start_time_hm;
         string reminder_time = reminder_time_date + " " +reminder_time_hm;
        Task task(name, start_time, reminder_time); // 创建任务对象
@@ -77,7 +83,6 @@ void CommandHandler::executeCommand(User& user, TaskManager& tm, vector<string>&
             task.category = stringToCategory(token[7]); // 设置任务类别
         }
         if (!tm.isUnique(task)) {//处理相同任务冲突   
-            //！！！（等待taskmanager.h实现）
             cout << "Task with the same ID already exists." << endl;
             return;}
         if (tm.addTask(task)) {

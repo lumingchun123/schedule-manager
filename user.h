@@ -1,13 +1,13 @@
 #ifndef USER_H
 #define USER_H
 #include <string>
-
-
+#include <fstream>
+#include <iostream>
 class User {
 private:
     std::string username;
     std::string password_hash;
-
+    
 public:
     User();
     User(const std::string& uname, const std::string& raw_password);

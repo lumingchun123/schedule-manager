@@ -1,7 +1,13 @@
 #ifndef TASK_MANAGER_H
 #define TASK_MANAGER_H
-
 #include <string>
+#include <vector>
+#include <fstream>
+#include <sstream>
+#include <iomanip>
+#include <chrono>
+#include <ctime>
+#include <iostream>
 #include <vector>
 #include "task.h"
 std::string getCurrentTime();
@@ -18,9 +24,9 @@ private:
 public:
     TaskManager();
     TaskManager(const std::string& username);
-
     bool addTask(const Task& task);
     bool deleteTask(const std::string& task_id);
+    void setReminded(int index);
     std::vector<Task> getTasksByDate(const std::string& date);
     void showAllTasks() const;
     void loadFromFile();
