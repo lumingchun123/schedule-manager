@@ -24,16 +24,6 @@ task_manager.h
 user.h
 /home/noraneko/桌面/BIG_HOMEWORK/user.h
 
-/home/noraneko/桌面/BIG_HOMEWORK/crypto.cpp
-crypto.h
-/home/noraneko/桌面/BIG_HOMEWORK/crypto.h
-functional
--
-string
--
-iostream
--
-
 /home/noraneko/桌面/BIG_HOMEWORK/crypto.h
 string
 -
@@ -61,12 +51,6 @@ task_manager.h
 /home/noraneko/桌面/BIG_HOMEWORK/task_manager.h
 task.h
 /home/noraneko/桌面/BIG_HOMEWORK/task.h
-iostream
--
-thread
--
-vector
--
 
 /home/noraneko/桌面/BIG_HOMEWORK/reminder.h
 task_manager.h
@@ -74,6 +58,14 @@ task_manager.h
 thread
 -
 mutex
+-
+iostream
+-
+thread
+-
+vector
+-
+cstdlib
 -
 
 /home/noraneko/桌面/BIG_HOMEWORK/task.cpp
@@ -129,16 +121,6 @@ vector
 -
 task.h
 /home/noraneko/桌面/BIG_HOMEWORK/task.h
-
-/home/noraneko/桌面/BIG_HOMEWORK/user.cpp
-user.h
-/home/noraneko/桌面/BIG_HOMEWORK/user.h
-crypto.h
-/home/noraneko/桌面/BIG_HOMEWORK/crypto.h
-fstream
--
-iostream
--
 
 /home/noraneko/桌面/BIG_HOMEWORK/user.h
 string
