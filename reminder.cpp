@@ -4,11 +4,10 @@
 using namespace std;
 
 void ring(const char* filepath){
-    string cmd = string("mpg123 ") + string(filepath) + " >/dev/null 2>&1 &"; // 后台静音播放
+    string cmd = string("/opt/homebrew/bin/mpg123 ") + string(filepath); // 后台静音播放
     system(cmd.c_str());
 }
 void ring(){
-    //std::lock_guard<std::mutex> lock(Reminder::cout_mutex);
     ring("./data/ring.mp3");
 }
         

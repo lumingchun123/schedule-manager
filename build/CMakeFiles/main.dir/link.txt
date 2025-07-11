@@ -1,1 +1,0 @@
-/usr/bin/c++     CMakeFiles/main.dir/main.cpp.o CMakeFiles/main.dir/command.cpp.o CMakeFiles/main.dir/task_manager.cpp.o CMakeFiles/main.dir/task.cpp.o CMakeFiles/main.dir/user.cpp.o CMakeFiles/main.dir/crypto.cpp.o CMakeFiles/main.dir/reminder.cpp.o  -o main  -lpthread 

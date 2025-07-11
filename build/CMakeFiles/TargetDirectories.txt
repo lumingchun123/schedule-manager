@@ -1,3 +1,0 @@
-/home/noraneko/桌面/BIG_HOMEWORK/build/CMakeFiles/rebuild_cache.dir
-/home/noraneko/桌面/BIG_HOMEWORK/build/CMakeFiles/edit_cache.dir
-/home/noraneko/桌面/BIG_HOMEWORK/build/CMakeFiles/main.dir
