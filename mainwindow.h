@@ -36,7 +36,7 @@ public:
         // —— 按钮
         btnAdd = new QPushButton("添加任务");
         btnDel = new QPushButton("删除任务");
-
+        
         auto *btnBar = new QHBoxLayout;
         btnBar->addWidget(btnAdd);
         btnBar->addWidget(btnDel);
@@ -48,7 +48,7 @@ public:
         auto *cw = new QWidget;
         cw->setLayout(lay);
         setCentralWidget(cw);
-        resize(680, 460);
+        resize(1500, 1000);
 
         // —— 绑定 & 加载
         tm.loadFromFile();

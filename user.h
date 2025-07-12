@@ -14,7 +14,7 @@ public:
 
     std::string getUsername() const;
 
-    bool verifyPassword(const std::string& raw_input);
+    int verifyPassword(const std::string& raw_input);
     std::string hashPassword(const std::string& raw_password);
 
     static User loadFromFile(const std::string& uname);

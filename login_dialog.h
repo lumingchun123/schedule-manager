@@ -28,7 +28,7 @@ public:
         auto *lay = new QVBoxLayout(this);
         lay->addLayout(form);
         lay->addWidget(btnLogin);
-        resize(260, 120);
+        resize(600, 150);
     }
 
     std::string getUsername() const { return loggedUser; }
@@ -41,14 +41,19 @@ private slots:
 
 
         User user = User(u, p);
-        if (!user.verifyPassword(p)){
+        if (user.verifyPassword(p) == 0){
             //std::cout << "密码错误" << std::endl;
             QMessageBox::warning(this, "警告", "密码错误");
-            reject();
-
+            editUser ->clear();
+            editPwd  ->clear();
+        }
+        else if (user.verifyPassword(p) == 2) {
+            QMessageBox::information(this, "成功", "新用户创建成功");
+            accept();
+            loggedUser = u;
         }
         else {
-            //std::cout << "密码正确" << std::endl;
+           QMessageBox::information(this, "成功", "登录成功");
             accept();
             loggedUser = u;
         }

@@ -39,7 +39,7 @@ public:
         auto *lay = new QVBoxLayout(this);
         lay->addLayout(form);
         lay->addWidget(btnOk);
-        resize(300, 220);
+        resize(1500, 700);
     }
 
     Task buildTask() const

@@ -7,7 +7,19 @@
 #include <thread>
 #include <vector>
 #include <cstdlib>
-class Reminder{
+#include <QDialog>
+#include <QLineEdit>
+#include <QPushButton>
+#include <QVBoxLayout>
+#include <QWidget>
+#include <QMessageBox>
+#include <QObject>
+#include <QTimer>
+#include <QWidget>
+#include <QProcess>
+#include <QCloseEvent>
+#include "ring_window.h"
+class Reminder  {
 private:
     TaskManager* tm;
     bool running;
@@ -20,7 +32,12 @@ public:
     Reminder(TaskManager* taskmanager);
     void start();
     void stop();
-
+    void showTaskReminder(int i);
+    void checkMessageBoxStatus();
 };
 
 #endif
+
+
+
+

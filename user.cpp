@@ -11,16 +11,16 @@ User::User(const string& uname, const string& raw_password){
 }
 
 string User::getUsername() const {return this->username;}
-bool User::verifyPassword(const string& raw_input){//用的时候先用用户输入构造一个User实例，之后再对这个实例调用这个函数进行验证
+int User::verifyPassword(const string& raw_input){//用的时候先用用户输入构造一个User实例，之后再对这个实例调用这个函数进行验证
     string input_hash = myhash(raw_input);
     User user_searched = loadFromFile(this->username);//从数据库里查找user的真实信息
     if (user_searched.password_hash == "@"){//创建新用户
         user_searched.password_hash = input_hash;
         user_searched.saveToFile();
         cout << "未找到该用户，已经为您创建新用户" << endl;
-        return true;
+        return 2; //返回2表示新用户创建成功
     }
-    return user_searched.password_hash == this->password_hash;
+    return user_searched.password_hash == this->password_hash; //如果密码正确返回1，错误返回0
 }
 string User::hashPassword(const string& raw_password){return myhash(raw_password);}
 User User::loadFromFile(const string& uname){

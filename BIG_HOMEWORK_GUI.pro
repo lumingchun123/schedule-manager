@@ -17,8 +17,8 @@ SOURCES += \
     reminder.cpp \
     task.cpp \
     task_manager.cpp \
-    user.cpp
-
+    user.cpp    \
+    ring_window.cpp
 HEADERS += \
     addtask_dialog.h \
     command.h \
@@ -28,6 +28,7 @@ HEADERS += \
     reminder.h \
     task.h \
     task_manager.h \
+    ring_window.h \
     user.h
 
 FORMS +=
