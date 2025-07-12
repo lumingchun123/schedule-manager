@@ -89,6 +89,8 @@ private slots:
             // 检查是否在最近5秒内修改
             if (lastModified.secsTo(QDateTime::currentDateTime()) < 5) {
                 tm.voice2task("record.wav");
+                refreshTable();
+                return;
             }
 
         }}
