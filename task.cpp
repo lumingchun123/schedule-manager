@@ -28,18 +28,20 @@ string categoryToString(Category c) { //将类别转换为字符串
     }
 }
 Priority stringToPriority(const string& str) { //将字符串转换为优先级枚举
-    if (str == "Low") return Priority::LOW;
-    if (str == "Medium") return Priority::MEDIUM;
-    if (str == "High") return Priority::HIGH;
+    if (str == "Low" || str == "0") return Priority::LOW;
+    if (str == "Medium" || str == "1") return Priority::MEDIUM;
+    if (str == "High" || str == "2") return Priority::HIGH;
     return Priority::MEDIUM; // 默认返回中等优先级
 }
+
 Category stringToCategory(const string& str) { //将字符串转换为类别枚举
-    if (str == "Work") return Category::WORK;
-    if (str == "Personal") return Category::PERSONAL;
-    if (str == "Study") return Category::STUDY;
-    if (str == "Health") return Category::HEALTH;
+    if (str == "Work"  || str == "0") return Category::WORK;
+    if (str == "Personal" || str == "1") return Category::PERSONAL;
+    if (str == "Study" || str == "2") return Category::STUDY;
+    if (str == "Health" || str == "3") return Category::HEALTH;
     return Category::OTHER; // 默认返回其他类别
 }
+
 Task::Task() {
     // 默认构造函数
 }

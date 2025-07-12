@@ -2,16 +2,17 @@
 #include <QWidget>
 #include <QString>
 #include <QDialog>
+#include <string>
 class QVBoxLayout;
 class QPushButton;
 
 class AlarmRing : public QDialog {
     Q_OBJECT
 public:
-    explicit AlarmRing(QWidget *parent = nullptr);
+    explicit AlarmRing(QWidget *parent = nullptr, const QString& title="", const QString& time="");
     ~AlarmRing();
 
-    static void start(int delayMs = 0);
+    static void start(int delayMs = 0, const QString& title="", const QString& time="");
 
 protected:
     void closeEvent(QCloseEvent *event) override;

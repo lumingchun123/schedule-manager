@@ -7,18 +7,27 @@
 #include <sys/wait.h>
 #include <QCloseEvent>
 #include <QDebug>
-
+#include <QString>
+#include <QLabel>
 QString AlarmRing::musicFile = "./data/ring.mp3";
 AlarmRing* AlarmRing::currentAlarm = nullptr;
 
-AlarmRing::AlarmRing(QWidget *parent)
+AlarmRing::AlarmRing(QWidget *parent, const QString& title, const QString& time)
     : QDialog(parent), musicPid(-1) {
     setWindowTitle("闹钟提醒");
     resize(800, 400);
+    QLabel *labelTitle = new QLabel("任务: " + title, this);
+    QLabel *labelTime = new QLabel("开始时间: " + time, this);
+    labelTitle->setFont(QFont(labelTitle->font().family(), 24, QFont::Bold));
+    labelTime->setFont(QFont(labelTitle->font().family(), 18));
+
+
 
     layout = new QVBoxLayout(this);
     btnSnooze = new QPushButton("贪睡 1 分钟", this);
     btnDismiss = new QPushButton("关闭闹钟", this);
+    layout->addWidget(labelTitle);
+    layout->addWidget(labelTime);
     layout->addWidget(btnSnooze);
     layout->addWidget(btnDismiss);
 
@@ -37,14 +46,14 @@ AlarmRing::~AlarmRing() {
     qDebug() << "AlarmRing destroyed";
 }
 
-void AlarmRing::start(int delayMs) {
+void AlarmRing::start(int delayMs, const QString& title, const QString& time) {
     if (delayMs > 0) {
-        QTimer::singleShot(delayMs, []() {
+        QTimer::singleShot(delayMs, [title,time]() {
             if (currentAlarm) {
                 currentAlarm->close();
                 currentAlarm->deleteLater();
             }
-            currentAlarm = new AlarmRing();
+            currentAlarm = new AlarmRing(nullptr,title, time);
             currentAlarm->show();
         });
     } else {
@@ -52,7 +61,7 @@ void AlarmRing::start(int delayMs) {
             currentAlarm->close();
             currentAlarm->deleteLater();
         }
-        currentAlarm = new AlarmRing();
+        currentAlarm = new AlarmRing(nullptr,title, time);
         currentAlarm->show();
     }
 }

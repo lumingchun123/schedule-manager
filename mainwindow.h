@@ -14,6 +14,7 @@
 #include "task.h"
 #include "reminder.h"
 #include "ring_window.h"
+#include "voice_control_window.h"
 class MainWindow : public QMainWindow {
     Q_OBJECT
 
@@ -36,10 +37,11 @@ public:
         // —— 按钮
         btnAdd = new QPushButton("添加任务");
         btnDel = new QPushButton("删除任务");
-        
+        QPushButton *btnVoice = new QPushButton("语音输入(Beta)");
         auto *btnBar = new QHBoxLayout;
         btnBar->addWidget(btnAdd);
         btnBar->addWidget(btnDel);
+        btnBar->addWidget(btnVoice);
 
         auto *lay = new QVBoxLayout;
         lay->addWidget(table);
@@ -54,7 +56,7 @@ public:
         tm.loadFromFile();
         refreshTable();
 
-
+        connect(btnVoice, &QPushButton::clicked, this, &MainWindow::onVoice);
         connect(btnAdd, &QPushButton::clicked, this, &MainWindow::onAdd);
         connect(btnDel, &QPushButton::clicked, this, &MainWindow::onDel);
     }
@@ -64,7 +66,11 @@ private slots:
         AddTaskDialog dlg(this);
         if (dlg.exec() != QDialog::Accepted)
             return;
-
+        QString name = dlg.findChild<QLineEdit*>()->text().trimmed(); //输入对话框中的第一项，用trimmed去掉空格后返回
+        if (name.isEmpty()) {
+            QMessageBox::warning(this, "错误", "任务名称不能为空！");
+            return;
+        }
         Task t = dlg.buildTask();
         if (!tm.addTask(t)) {
             QMessageBox::warning(this, "冲突", "该时间已有同名称任务");
@@ -73,7 +79,10 @@ private slots:
         tm.saveToFile();
         refreshTable();
     }
-
+    void onVoice(){
+        VoiceControlWindow vcw(this);
+        vcw.exec();
+    }
     void onDel() {
         auto sel = table->selectedItems();
         if (sel.isEmpty()) return;

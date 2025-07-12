@@ -1,0 +1,27 @@
+#ifndef VOICE_CONTROL_WINDOW_H
+#define VOICE_CONTROL_WINDOW_H
+
+#include <QWidget>
+#include <QPushButton>
+#include <QProcess>
+#include <QDialog>
+using namespace std;
+
+class VoiceControlWindow : public QDialog{
+    Q_OBJECT
+
+public:
+    explicit VoiceControlWindow(QWidget *parent = nullptr);
+
+private slots:
+    void onRecordButtonClicked();
+    void onBackButtonClicked();
+
+private:
+    QPushButton *recordButton;
+    QPushButton *backButton;
+    bool isRecording;
+    QProcess *recordProcess;
+};
+
+#endif

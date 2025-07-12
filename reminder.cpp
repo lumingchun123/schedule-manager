@@ -1,9 +1,10 @@
 #include "reminder.h"
 #include "task_manager.h"
 #include <mutex>
+#include <QApplication>
+#include<QDebug>
 #include "task.h"
 using namespace std;
-std::mutex reminder_mutex;
 void ring(const char* filepath){
     string cmd = string("mpg123 ") + string(filepath); // 后台静音播放
     system(cmd.c_str());
@@ -23,14 +24,14 @@ void Reminder::run(){
         vector<Task> task_list = tm->get_task_list();
         if (!task_list.empty()){
             for (int i=0;i<task_list.size();i++){
-                std::lock_guard<std::mutex> lock(reminder_mutex);
                 if (task_list[i].getReminderTime() == getCurrentTime() && !task_list[i].getReminded()){//如果当前时间和任务的提醒时间相同，并且没有提醒过
                     tm -> setReminded(i); //设置任务为已提醒状态
-                    // 启动mpg123进程
-                    AlarmRing ringwindow = AlarmRing();
-                    QMetaObject::invokeMethod(qApp, [](){
-                        AlarmRing::start();
-                    }, Qt::QueuedConnection);
+                    string name= task_list[i].getName();
+                    string starttime=task_list[i].getStartTime();
+                    QMetaObject::invokeMethod(qApp, [name,starttime](){
+                        qDebug()<< "ALARM REQUESTED";
+                        AlarmRing::start(0,QString::fromStdString(name),QString::fromStdString(starttime));
+                    }, Qt::QueuedConnection); //确保调用Alarmring是在主线程，不在主线程的调用会导致崩溃
                     }
 
                 }

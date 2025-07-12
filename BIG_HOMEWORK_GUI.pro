@@ -18,7 +18,8 @@ SOURCES += \
     task.cpp \
     task_manager.cpp \
     user.cpp    \
-    ring_window.cpp
+    ring_window.cpp \
+    voice_control_window.cpp
 HEADERS += \
     addtask_dialog.h \
     command.h \
@@ -29,7 +30,10 @@ HEADERS += \
     task.h \
     task_manager.h \
     ring_window.h \
-    user.h
+    user.h \
+    voice_control_window.h \
+
+
 
 FORMS +=
 
