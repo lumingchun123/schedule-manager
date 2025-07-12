@@ -1,11 +1,11 @@
 #pragma once
 #include <QWidget>
 #include <QString>
-
+#include <QDialog>
 class QVBoxLayout;
 class QPushButton;
 
-class AlarmRing : public QWidget {
+class AlarmRing : public QDialog {
     Q_OBJECT
 public:
     explicit AlarmRing(QWidget *parent = nullptr);

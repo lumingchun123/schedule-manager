@@ -13,7 +13,7 @@
 #include "addtask_dialog.h"
 #include "task.h"
 #include "reminder.h"
-
+#include "ring_window.h"
 class MainWindow : public QMainWindow {
     Q_OBJECT
 

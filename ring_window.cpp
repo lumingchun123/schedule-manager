@@ -12,7 +12,7 @@ QString AlarmRing::musicFile = "./data/ring.mp3";
 AlarmRing* AlarmRing::currentAlarm = nullptr;
 
 AlarmRing::AlarmRing(QWidget *parent)
-    : QWidget(parent), musicPid(-1) {
+    : QDialog(parent), musicPid(-1) {
     setWindowTitle("闹钟提醒");
     resize(800, 400);
 

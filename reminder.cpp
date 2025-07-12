@@ -27,7 +27,10 @@ void Reminder::run(){
                 if (task_list[i].getReminderTime() == getCurrentTime() && !task_list[i].getReminded()){//如果当前时间和任务的提醒时间相同，并且没有提醒过
                     tm -> setReminded(i); //设置任务为已提醒状态
                     // 启动mpg123进程
-                    AlarmRing::start(0);
+                    AlarmRing ringwindow = AlarmRing();
+                    QMetaObject::invokeMethod(qApp, [](){
+                        AlarmRing::start();
+                    }, Qt::QueuedConnection);
                     }
 
                 }

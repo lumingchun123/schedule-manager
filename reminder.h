@@ -34,6 +34,8 @@ public:
     void stop();
     void showTaskReminder(int i);
     void checkMessageBoxStatus();
+signals:
+    void remindTriggered();  // 通知主线程响铃
 };
 
 #endif
