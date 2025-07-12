@@ -1,4 +1,5 @@
 # Please install OpenAI SDK first: `pip3 install openai`
+# -*- coding: utf-8 -*-
 import sys
 from openai import OpenAI
 if __name__ == "__main__":
@@ -31,4 +32,3 @@ if __name__ == "__main__":
 
     print(cmd)
 
-sys.exit(0)

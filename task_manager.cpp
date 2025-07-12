@@ -1,6 +1,6 @@
 #include "task.h"
 #include "task_manager.h"
-
+#include "crypto.h"
 using namespace std;
 
 string getCurrentTime(){//返回我们要的标准化输出：YYYY-MM-DD HH:MM
@@ -151,11 +151,11 @@ void TaskManager::voice2task(const string& voice_file){//根据传入的音频�
     Task t;
     string cmd_raw;
     string cmd_parsed;
-    string whisper_prompt = "whisper ./data/" + voice_file + " --language Chinese --model large --output_format txt --output_dir ./data";
+    string whisper_prompt = "whisper ./data/" + voice_file + " --language Chinese --model tiny --output_format txt --output_dir ./data";
     system(whisper_prompt.c_str());
-    ifstream fin("./data/cmd_raw.txt");
+    ifstream fin("./data/record.txt");
     if (fin){
-        fin >> cmd_raw;
+        getline(fin, cmd_raw);
     }
     fin.close();
     string parser_prompt = "/home/noraneko/.pyenv/shims/python3 cmd_parser.py "+cmd_raw+" "+getCurrentTime();
@@ -164,10 +164,10 @@ void TaskManager::voice2task(const string& voice_file){//根据传入的音频�
     if (fin2){
         getline(fin2,cmd_parsed);
     }
-    cout<<"cmd_parsed: "<<cmd_parsed<<endl;
-    t = Task::deserialize(cmd_parsed);
+    string cmd=generateId(cmd_parsed)+","+cmd_parsed;
+    cout<<"cmd_parsed: "<<cmd<<endl; //加上id才能正确读取
+    t = Task::deserialize(cmd);
     addTask(t);
-    
 
 }
 
