@@ -5,13 +5,14 @@
 #include <QPushButton>
 #include <QProcess>
 #include <QDialog>
+#include "task_manager.h"
 using namespace std;
 
 class VoiceControlWindow : public QDialog{
     Q_OBJECT
 
 public:
-    explicit VoiceControlWindow(QWidget *parent = nullptr);
+    explicit VoiceControlWindow(QWidget *parent = nullptr , TaskManager *tm=NULL);
 
 private slots:
     void onRecordButtonClicked();
@@ -22,6 +23,7 @@ private:
     QPushButton *backButton;
     bool isRecording;
     QProcess *recordProcess;
+    TaskManager *tm;
 };
 
 #endif
