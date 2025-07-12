@@ -23,10 +23,10 @@ VoiceControlWindow::VoiceControlWindow(QWidget *parent, TaskManager *tm): QDialo
 void VoiceControlWindow::onRecordButtonClicked() {
     if (!isRecording) {
         // 开始录音
-        QString fileName = "./data/record";
+        QString fileName = "./data/record.wav";
         recordProcess = new QProcess(this);
         QStringList arguments;
-        arguments << "-f" << "cd" << "-t" << "wav" << fileName; //强制覆盖已有的record文件
+        arguments << "-f" << "cd" << "-t" << "wav" << fileName ; //强制覆盖已有的record文件
         recordProcess->start("arecord", arguments);
 
         recordButton->setText("结束录音并提交");
@@ -39,7 +39,6 @@ void VoiceControlWindow::onRecordButtonClicked() {
             recordProcess->waitForFinished();
             delete recordProcess;
             recordProcess = nullptr;
-            tm->voice2task("record");
             this->close();
         }    }
 }

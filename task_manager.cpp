@@ -158,7 +158,7 @@ void TaskManager::voice2task(const string& voice_file){//根据传入的音频�
         fin >> cmd_raw;
     }
     fin.close();
-    string parser_prompt = "python ./cmd_parser.py "+cmd_raw+" "+getCurrentTime();
+    string parser_prompt = "/home/noraneko/.pyenv/shims/python3 cmd_parser.py "+cmd_raw+" "+getCurrentTime();
     system(parser_prompt.c_str());//这里这个system不能直接把string对象传进去，所以加了一步转换
     ifstream fin2("./data/cmd_parsed.txt");
     if (fin2){

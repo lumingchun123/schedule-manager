@@ -8,7 +8,8 @@
 #include <QHBoxLayout>
 #include <QMessageBox>
 #include <vector>
-
+#include <QFileInfo>
+#include <QDebug>
 #include "task_manager.h"
 #include "addtask_dialog.h"
 #include "task.h"
@@ -82,7 +83,15 @@ private slots:
     void onVoice(){
         VoiceControlWindow vcw(this);
         vcw.exec();
-    }
+        QFileInfo fileInfo("./data/record.wav");
+        if (fileInfo.exists()) {
+            QDateTime lastModified = fileInfo.lastModified();
+            // 检查是否在最近5秒内修改
+            if (lastModified.secsTo(QDateTime::currentDateTime()) < 5) {
+                tm.voice2task("record.wav");
+            }
+
+        }}
     void onDel() {
         auto sel = table->selectedItems();
         if (sel.isEmpty()) return;
