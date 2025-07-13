@@ -90,6 +90,7 @@ private slots:
             if (lastModified.secsTo(QDateTime::currentDateTime()) < 5) {
                 tm.voice2task("record.wav");
                 refreshTable();
+                QMessageBox::information(this, "完成", "语音任务上传成功！");
                 return;
             }
 

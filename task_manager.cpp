@@ -151,7 +151,8 @@ void TaskManager::voice2task(const string& voice_file){//根据传入的音频�
     Task t;
     string cmd_raw;
     string cmd_parsed;
-    string whisper_prompt = "whisper ./data/" + voice_file + " --language Chinese --model tiny --output_format txt --output_dir ./data";
+    string whisper_prompt = "whisper ./data/" + voice_file + " --language Chinese --model base --output_format txt --output_dir ./data";
+    //string whisper_prompt = "whisper ./data/test1.mp3 --language Chinese --model tiny --output_format txt --output_dir ./data";
     system(whisper_prompt.c_str());
     ifstream fin("./data/record.txt");
     if (fin){

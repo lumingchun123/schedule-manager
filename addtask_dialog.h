@@ -30,7 +30,7 @@ public:
         comboPrio  = new QComboBox;  comboPrio->addItems({"High", "Medium", "Low"});
         form->addRow("优先级", comboPrio);
 
-        comboCat   = new QComboBox;  comboCat ->addItems({"Study", "Work", "Personal", "Health"});
+        comboCat   = new QComboBox;  comboCat ->addItems({"Study", "Work", "Personal", "Health","Other"});
         form->addRow("分类", comboCat);
 
         auto *btnOk = new QPushButton("确定");

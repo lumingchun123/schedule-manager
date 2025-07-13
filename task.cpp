@@ -39,6 +39,7 @@ Category stringToCategory(const string& str) { //将字符串转换为类别枚�
     if (str == "Personal" || str == "1") return Category::PERSONAL;
     if (str == "Study" || str == "2") return Category::STUDY;
     if (str == "Health" || str == "3") return Category::HEALTH;
+    if (str == "Other" || str == "4") return Category::OTHER;
     return Category::OTHER; // 默认返回其他类别
 }
 
