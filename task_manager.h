@@ -25,7 +25,13 @@ public:
     bool addTask(const Task& task);
     bool deleteTask(const std::string& task_id);
     void setReminded(int index);
+    void setName(const std::string& id, const std::string& new_name);
+    void setStartTime(const std::string& id, const std::string& new_start_time);
+    void setReminderTime(const std::string& id, const std::string& new_reminder_time);
+    void setPriority(const std::string& id, Priority p);
+    void setCategory(const std::string& id, Category c);
     std::vector<Task> getTasksByDate(const std::string& date);
+    Task getTask(const std::string& id);
     void showAllTasks() const;
     void loadFromFile();
     void saveToFile() const;

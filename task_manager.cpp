@@ -71,9 +71,12 @@ void TaskManager::setReminded(int index){//设置某个任务的提醒状态为�
 
 }
 bool TaskManager::addTask(const Task& task){//todo:新建一个task对象，pushback到队列之后，最后保存到文件里。分情况处理成功/失败，返回相应的bool值
-    this->task_list.push_back(task);
-    saveToFile();
-    return true;//暂时先都返回真吧，到时候再改
+    if (isUnique(task)){
+        this->task_list.push_back(task);
+        saveToFile();
+        return true;
+    }
+    return false;
 }
 
 bool TaskManager::deleteTask(const string& task_id){//todo:遍历一遍任务队列，把目标id删掉，返回相应的bool值,**我觉得这里的存储方式应该是覆盖存储**
@@ -179,4 +182,49 @@ bool TaskManager::voice2task(const string& voice_file){//根据传入的音频�
     return true;
 }
 
+void TaskManager::setName(const std::string& id, const std::string& new_name){
+    for (int i=0;i<task_list.size();i++){
+        if (task_list[i].getId() == id){
+            task_list[i].setName(new_name);
+        }
+    }
+}
+void TaskManager::setStartTime(const std::string& id, const std::string& new_start_time){
+    for (int i=0;i<task_list.size();i++){
+        if (task_list[i].getId() == id){
+            task_list[i].setStartTime(new_start_time);
+        }
+    }
+}
+void TaskManager::setReminderTime(const std::string& id, const std::string& new_reminder_time){
+    for (int i=0;i<task_list.size();i++){
+        if (task_list[i].getId() == id){
+            task_list[i].setReminderTime(new_reminder_time);
+        }
+    }
+}
+void TaskManager::setPriority(const std::string& id, Priority p){
+    for (int i=0;i<task_list.size();i++){
+        if (task_list[i].getId() == id){
+            task_list[i].setPriority(p);
+        }
+    }
+}
+void TaskManager::setCategory(const std::string& id, Category c){
+    for (int i=0;i<task_list.size();i++){
+        if (task_list[i].getId() == id){
+            task_list[i].setCategory(c);
+        }
+    }
+}
 
+Task TaskManager::getTask(const std::string& id){
+    Task result;
+    for (int i=0;i<task_list.size();i++){
+        if (task_list[i].getId() == id){
+            result = task_list[i];
+            return result;
+        }
+    }
+    return result;
+}

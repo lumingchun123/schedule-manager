@@ -17,7 +17,7 @@ CXX           = /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefau
 DEFINES       = -DQT_QML_DEBUG -DQT_MULTIMEDIA_LIB -DQT_WIDGETS_LIB -DQT_GUI_LIB -DQT_NETWORK_LIB -DQT_CORE_LIB
 CFLAGS        = -pipe -g $(EXPORT_ARCH_ARGS) -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk -mmacosx-version-min=12 -Wall -Wextra $(DEFINES)
 CXXFLAGS      = -pipe -stdlib=libc++ -g -std=gnu++1z $(EXPORT_ARCH_ARGS) -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk -mmacosx-version-min=12 -Wall -Wextra $(DEFINES)
-INCPATH       = -I../../../BIG_HOMEWORK_GUI -I. -I/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtMultimedia.framework/Headers -I/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtWidgets.framework/Headers -I/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtGui.framework/Headers -I/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtNetwork.framework/Headers -I/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtCore.framework/Headers -I. -I/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk/System/Library/Frameworks/OpenGL.framework/Headers -I/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk/System/Library/Frameworks/AGL.framework/Headers -I/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk/System/Library/Frameworks/OpenGL.framework/Headers -I/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk/System/Library/Frameworks/AGL.framework/Headers -I/Users/lumingchun/Qt6.9.1/6.9.1/macos/mkspecs/macx-clang -F/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib
+INCPATH       = -I../../../BIG_HOMEWORK -I. -I/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtMultimedia.framework/Headers -I/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtWidgets.framework/Headers -I/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtGui.framework/Headers -I/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtNetwork.framework/Headers -I/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtCore.framework/Headers -I. -I/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk/System/Library/Frameworks/OpenGL.framework/Headers -I/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk/System/Library/Frameworks/AGL.framework/Headers -I/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk/System/Library/Frameworks/OpenGL.framework/Headers -I/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk/System/Library/Frameworks/AGL.framework/Headers -I/Users/lumingchun/Qt6.9.1/6.9.1/macos/mkspecs/macx-clang -F/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib
 QMAKE         = /Users/lumingchun/Qt6.9.1/6.9.1/macos/bin/qmake
 DEL_FILE      = rm -f
 CHK_DIR_EXISTS= test -d
@@ -37,7 +37,7 @@ MOVE          = mv -f
 TAR           = tar -cf
 COMPRESS      = gzip -9f
 DISTNAME      = BIG_HOMEWORK_GUI1.0.0
-DISTDIR = /Users/lumingchun/Documents/workstuffs/coding_docs/BIG_HOMEWORK_GUI/build/unknown_4ad3b0-Debug/.tmp/BIG_HOMEWORK_GUI1.0.0
+DISTDIR = /Users/lumingchun/Documents/workstuffs/coding_docs/BIG_HOMEWORK/build/unknown_4ad3b0-Debug/.tmp/BIG_HOMEWORK_GUI1.0.0
 LINK          = /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang++
 LFLAGS        = -stdlib=libc++ -headerpad_max_install_names $(EXPORT_ARCH_ARGS) -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk -mmacosx-version-min=12 -Wl,-rpath,@executable_path/../Frameworks -Wl,-rpath,/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib
 LIBS          = $(SUBLIBS) -F/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib -framework QtMultimedia -framework QtWidgets -framework QtGui -framework AppKit -framework ImageIO -framework Metal -framework QtNetwork -framework QtCore -framework IOKit -framework DiskArbitration -framework UniformTypeIdentifiers -framework AGL -framework OpenGL   
@@ -58,9 +58,13 @@ SOURCES       = ../../command.cpp \
 		../../reminder.cpp \
 		../../task.cpp \
 		../../task_manager.cpp \
-		../../user.cpp moc_addtask_dialog.cpp \
+		../../user.cpp \
+		../../ring_window.cpp \
+		../../voice_control_window.cpp moc_addtask_dialog.cpp \
 		moc_login_dialog.cpp \
-		moc_mainwindow.cpp
+		moc_mainwindow.cpp \
+		moc_ring_window.cpp \
+		moc_voice_control_window.cpp
 OBJECTS       = command.o \
 		crypto.o \
 		main.o \
@@ -68,9 +72,13 @@ OBJECTS       = command.o \
 		task.o \
 		task_manager.o \
 		user.o \
+		ring_window.o \
+		voice_control_window.o \
 		moc_addtask_dialog.o \
 		moc_login_dialog.o \
-		moc_mainwindow.o
+		moc_mainwindow.o \
+		moc_ring_window.o \
+		moc_voice_control_window.o
 DIST          = /Users/lumingchun/Qt6.9.1/6.9.1/macos/mkspecs/features/spec_pre.prf \
 		/Users/lumingchun/Qt6.9.1/6.9.1/macos/mkspecs/features/device_config.prf \
 		/Users/lumingchun/Qt6.9.1/6.9.1/macos/mkspecs/common/unix.conf \
@@ -404,7 +412,6 @@ DIST          = /Users/lumingchun/Qt6.9.1/6.9.1/macos/mkspecs/features/spec_pre.
 		/Users/lumingchun/Qt6.9.1/6.9.1/macos/mkspecs/features/qt_config.prf \
 		/Users/lumingchun/Qt6.9.1/6.9.1/macos/mkspecs/macx-clang/qmake.conf \
 		/Users/lumingchun/Qt6.9.1/6.9.1/macos/mkspecs/features/spec_post.prf \
-		../../.qmake.stash \
 		/Users/lumingchun/Qt6.9.1/6.9.1/macos/mkspecs/features/exclusive_builds.prf \
 		/Users/lumingchun/Qt6.9.1/6.9.1/macos/mkspecs/features/mac/sdk.prf \
 		/Users/lumingchun/Qt6.9.1/6.9.1/macos/mkspecs/features/toolchain.prf \
@@ -442,13 +449,17 @@ DIST          = /Users/lumingchun/Qt6.9.1/6.9.1/macos/mkspecs/features/spec_pre.
 		../../reminder.h \
 		../../task.h \
 		../../task_manager.h \
-		../../user.h ../../command.cpp \
+		../../ring_window.h \
+		../../user.h \
+		../../voice_control_window.h ../../command.cpp \
 		../../crypto.cpp \
 		../../main.cpp \
 		../../reminder.cpp \
 		../../task.cpp \
 		../../task_manager.cpp \
-		../../user.cpp
+		../../user.cpp \
+		../../ring_window.cpp \
+		../../voice_control_window.cpp
 QMAKE_TARGET  = BIG_HOMEWORK_GUI
 DESTDIR       = 
 TARGET        = BIG_HOMEWORK_GUI.app/Contents/MacOS/BIG_HOMEWORK_GUI
@@ -457,12 +468,12 @@ TARGET        = BIG_HOMEWORK_GUI.app/Contents/MacOS/BIG_HOMEWORK_GUI
 EXPORT_QMAKE_MAC_SDK = macosx
 EXPORT_QMAKE_MAC_SDK_VERSION = 15.5
 EXPORT_QMAKE_XCODE_DEVELOPER_PATH = /Applications/Xcode.app/Contents/Developer
-EXPORT__QMAKE_STASH_ = /Users/lumingchun/Documents/workstuffs/coding_docs/BIG_HOMEWORK_GUI/build/unknown_4ad3b0-Debug/.qmake.stash
+EXPORT__QMAKE_STASH_ = 
 EXPORT_VALID_ARCHS = x86_64 arm64
 EXPORT_DEFAULT_ARCHS = arm64
 EXPORT_ARCHS = $(filter $(EXPORT_VALID_ARCHS), $(if $(ARCHS), $(ARCHS), $(if $(EXPORT_DEFAULT_ARCHS), $(EXPORT_DEFAULT_ARCHS), $(EXPORT_VALID_ARCHS))))
 EXPORT_ARCH_ARGS = $(foreach arch, $(if $(EXPORT_ARCHS), $(EXPORT_ARCHS), $(EXPORT_VALID_ARCHS)), -arch $(arch))
-EXPORT__PRO_FILE_ = /Users/lumingchun/Documents/workstuffs/coding_docs/BIG_HOMEWORK_GUI/BIG_HOMEWORK_GUI.pro
+EXPORT__PRO_FILE_ = /Users/lumingchun/Documents/workstuffs/coding_docs/BIG_HOMEWORK/BIG_HOMEWORK_GUI.pro
 
 
 include /Users/lumingchun/Qt6.9.1/6.9.1/macos/mkspecs/features/mac/sdk.mk
@@ -806,7 +817,6 @@ Makefile: ../../BIG_HOMEWORK_GUI.pro /Users/lumingchun/Qt6.9.1/6.9.1/macos/mkspe
 		/Users/lumingchun/Qt6.9.1/6.9.1/macos/mkspecs/features/qt_config.prf \
 		/Users/lumingchun/Qt6.9.1/6.9.1/macos/mkspecs/macx-clang/qmake.conf \
 		/Users/lumingchun/Qt6.9.1/6.9.1/macos/mkspecs/features/spec_post.prf \
-		.qmake.stash \
 		/Users/lumingchun/Qt6.9.1/6.9.1/macos/mkspecs/features/exclusive_builds.prf \
 		/Users/lumingchun/Qt6.9.1/6.9.1/macos/mkspecs/features/mac/sdk.prf \
 		/Users/lumingchun/Qt6.9.1/6.9.1/macos/mkspecs/features/toolchain.prf \
@@ -1176,7 +1186,6 @@ Makefile: ../../BIG_HOMEWORK_GUI.pro /Users/lumingchun/Qt6.9.1/6.9.1/macos/mkspe
 /Users/lumingchun/Qt6.9.1/6.9.1/macos/mkspecs/features/qt_config.prf:
 /Users/lumingchun/Qt6.9.1/6.9.1/macos/mkspecs/macx-clang/qmake.conf:
 /Users/lumingchun/Qt6.9.1/6.9.1/macos/mkspecs/features/spec_post.prf:
-.qmake.stash:
 /Users/lumingchun/Qt6.9.1/6.9.1/macos/mkspecs/features/exclusive_builds.prf:
 /Users/lumingchun/Qt6.9.1/6.9.1/macos/mkspecs/features/mac/sdk.prf:
 /Users/lumingchun/Qt6.9.1/6.9.1/macos/mkspecs/features/toolchain.prf:
@@ -1236,8 +1245,8 @@ dist: distdir FORCE
 distdir: FORCE
 	@test -d $(DISTDIR) || mkdir -p $(DISTDIR)
 	$(COPY_FILE) --parents $(DIST) $(DISTDIR)/
-	$(COPY_FILE) --parents ../../addtask_dialog.h ../../command.h ../../crypto.h ../../login_dialog.h ../../mainwindow.h ../../reminder.h ../../task.h ../../task_manager.h ../../user.h $(DISTDIR)/
-	$(COPY_FILE) --parents ../../command.cpp ../../crypto.cpp ../../main.cpp ../../reminder.cpp ../../task.cpp ../../task_manager.cpp ../../user.cpp $(DISTDIR)/
+	$(COPY_FILE) --parents ../../addtask_dialog.h ../../command.h ../../crypto.h ../../login_dialog.h ../../mainwindow.h ../../reminder.h ../../task.h ../../task_manager.h ../../ring_window.h ../../user.h ../../voice_control_window.h $(DISTDIR)/
+	$(COPY_FILE) --parents ../../command.cpp ../../crypto.cpp ../../main.cpp ../../reminder.cpp ../../task.cpp ../../task_manager.cpp ../../user.cpp ../../ring_window.cpp ../../voice_control_window.cpp $(DISTDIR)/
 
 
 clean: compiler_clean 
@@ -1247,7 +1256,6 @@ clean: compiler_clean
 
 distclean: clean 
 	-$(DEL_FILE) -r BIG_HOMEWORK_GUI.app
-	-$(DEL_FILE) .qmake.stash
 	-$(DEL_FILE) Makefile
 
 
@@ -1266,9 +1274,9 @@ benchmark: first
 
 compiler_rcc_make_all:
 compiler_rcc_clean:
-compiler_moc_header_make_all: moc_addtask_dialog.cpp moc_login_dialog.cpp moc_mainwindow.cpp
+compiler_moc_header_make_all: moc_addtask_dialog.cpp moc_login_dialog.cpp moc_mainwindow.cpp moc_ring_window.cpp moc_voice_control_window.cpp
 compiler_moc_header_clean:
-	-$(DEL_FILE) moc_addtask_dialog.cpp moc_login_dialog.cpp moc_mainwindow.cpp
+	-$(DEL_FILE) moc_addtask_dialog.cpp moc_login_dialog.cpp moc_mainwindow.cpp moc_ring_window.cpp moc_voice_control_window.cpp
 moc_addtask_dialog.cpp: ../../addtask_dialog.h \
 		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtWidgets.framework/Headers/QDialog \
 		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtWidgets.framework/Headers/qdialog.h \
@@ -1287,7 +1295,7 @@ moc_addtask_dialog.cpp: ../../addtask_dialog.h \
 		../../task.h \
 		../../user.h \
 		/Users/lumingchun/Qt6.9.1/6.9.1/macos/libexec/moc
-	/Users/lumingchun/Qt6.9.1/6.9.1/macos/libexec/moc $(DEFINES) -D__APPLE__ -D__GNUC__=4 -D__APPLE_CC__ -D__cplusplus=201402L -D__APPLE_CC__=6000 -D__clang__ -D__clang_major__=17 -D__clang_minor__=0 -D__clang_patchlevel__=0 -D__GNUC__=4 -D__GNUC_MINOR__=2 -D__GNUC_PATCHLEVEL__=1 -I/Users/lumingchun/Qt6.9.1/6.9.1/macos/mkspecs/macx-clang -I/Users/lumingchun/Documents/workstuffs/coding_docs/BIG_HOMEWORK_GUI -I/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtMultimedia.framework/Headers -I/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtWidgets.framework/Headers -I/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtGui.framework/Headers -I/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtNetwork.framework/Headers -I/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtCore.framework/Headers -I. -I/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk/usr/include/c++/v1 -I/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/17/include -I/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk/usr/include -I/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/include -F/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib ../../addtask_dialog.h -o moc_addtask_dialog.cpp
+	/Users/lumingchun/Qt6.9.1/6.9.1/macos/libexec/moc $(DEFINES) -D__APPLE__ -D__GNUC__=4 -D__APPLE_CC__ -D__cplusplus=201402L -D__APPLE_CC__=6000 -D__clang__ -D__clang_major__=17 -D__clang_minor__=0 -D__clang_patchlevel__=0 -D__GNUC__=4 -D__GNUC_MINOR__=2 -D__GNUC_PATCHLEVEL__=1 -I/Users/lumingchun/Qt6.9.1/6.9.1/macos/mkspecs/macx-clang -I/Users/lumingchun/Documents/workstuffs/coding_docs/BIG_HOMEWORK -I/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtMultimedia.framework/Headers -I/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtWidgets.framework/Headers -I/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtGui.framework/Headers -I/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtNetwork.framework/Headers -I/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtCore.framework/Headers -I. -I/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk/usr/include/c++/v1 -I/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/17/include -I/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk/usr/include -I/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/include -F/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib ../../addtask_dialog.h -o moc_addtask_dialog.cpp
 
 moc_login_dialog.cpp: ../../login_dialog.h \
 		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtWidgets.framework/Headers/QDialog \
@@ -1304,7 +1312,7 @@ moc_login_dialog.cpp: ../../login_dialog.h \
 		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtWidgets.framework/Headers/qmessagebox.h \
 		../../user.h \
 		/Users/lumingchun/Qt6.9.1/6.9.1/macos/libexec/moc
-	/Users/lumingchun/Qt6.9.1/6.9.1/macos/libexec/moc $(DEFINES) -D__APPLE__ -D__GNUC__=4 -D__APPLE_CC__ -D__cplusplus=201402L -D__APPLE_CC__=6000 -D__clang__ -D__clang_major__=17 -D__clang_minor__=0 -D__clang_patchlevel__=0 -D__GNUC__=4 -D__GNUC_MINOR__=2 -D__GNUC_PATCHLEVEL__=1 -I/Users/lumingchun/Qt6.9.1/6.9.1/macos/mkspecs/macx-clang -I/Users/lumingchun/Documents/workstuffs/coding_docs/BIG_HOMEWORK_GUI -I/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtMultimedia.framework/Headers -I/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtWidgets.framework/Headers -I/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtGui.framework/Headers -I/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtNetwork.framework/Headers -I/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtCore.framework/Headers -I. -I/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk/usr/include/c++/v1 -I/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/17/include -I/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk/usr/include -I/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/include -F/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib ../../login_dialog.h -o moc_login_dialog.cpp
+	/Users/lumingchun/Qt6.9.1/6.9.1/macos/libexec/moc $(DEFINES) -D__APPLE__ -D__GNUC__=4 -D__APPLE_CC__ -D__cplusplus=201402L -D__APPLE_CC__=6000 -D__clang__ -D__clang_major__=17 -D__clang_minor__=0 -D__clang_patchlevel__=0 -D__GNUC__=4 -D__GNUC_MINOR__=2 -D__GNUC_PATCHLEVEL__=1 -I/Users/lumingchun/Qt6.9.1/6.9.1/macos/mkspecs/macx-clang -I/Users/lumingchun/Documents/workstuffs/coding_docs/BIG_HOMEWORK -I/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtMultimedia.framework/Headers -I/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtWidgets.framework/Headers -I/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtGui.framework/Headers -I/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtNetwork.framework/Headers -I/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtCore.framework/Headers -I. -I/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk/usr/include/c++/v1 -I/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/17/include -I/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk/usr/include -I/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/include -F/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib ../../login_dialog.h -o moc_login_dialog.cpp
 
 moc_mainwindow.cpp: ../../mainwindow.h \
 		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtWidgets.framework/Headers/QMainWindow \
@@ -1320,6 +1328,10 @@ moc_mainwindow.cpp: ../../mainwindow.h \
 		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtWidgets.framework/Headers/QHBoxLayout \
 		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtWidgets.framework/Headers/QMessageBox \
 		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtWidgets.framework/Headers/qmessagebox.h \
+		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtCore.framework/Headers/QFileInfo \
+		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtCore.framework/Headers/qfileinfo.h \
+		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtCore.framework/Headers/QDebug \
+		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtCore.framework/Headers/qdebug.h \
 		../../task_manager.h \
 		../../task.h \
 		../../user.h \
@@ -1335,8 +1347,47 @@ moc_mainwindow.cpp: ../../mainwindow.h \
 		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtWidgets.framework/Headers/QFormLayout \
 		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtWidgets.framework/Headers/qformlayout.h \
 		../../reminder.h \
+		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtWidgets.framework/Headers/QWidget \
+		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtWidgets.framework/Headers/qwidget.h \
+		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtCore.framework/Headers/QObject \
+		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtCore.framework/Headers/qobject.h \
+		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtCore.framework/Headers/QTimer \
+		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtCore.framework/Headers/qtimer.h \
+		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtCore.framework/Headers/QProcess \
+		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtCore.framework/Headers/qprocess.h \
+		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtGui.framework/Headers/QCloseEvent \
+		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtGui.framework/Headers/qevent.h \
+		../../ring_window.h \
+		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtCore.framework/Headers/QString \
+		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtCore.framework/Headers/qstring.h \
+		../../voice_control_window.h \
 		/Users/lumingchun/Qt6.9.1/6.9.1/macos/libexec/moc
-	/Users/lumingchun/Qt6.9.1/6.9.1/macos/libexec/moc $(DEFINES) -D__APPLE__ -D__GNUC__=4 -D__APPLE_CC__ -D__cplusplus=201402L -D__APPLE_CC__=6000 -D__clang__ -D__clang_major__=17 -D__clang_minor__=0 -D__clang_patchlevel__=0 -D__GNUC__=4 -D__GNUC_MINOR__=2 -D__GNUC_PATCHLEVEL__=1 -I/Users/lumingchun/Qt6.9.1/6.9.1/macos/mkspecs/macx-clang -I/Users/lumingchun/Documents/workstuffs/coding_docs/BIG_HOMEWORK_GUI -I/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtMultimedia.framework/Headers -I/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtWidgets.framework/Headers -I/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtGui.framework/Headers -I/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtNetwork.framework/Headers -I/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtCore.framework/Headers -I. -I/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk/usr/include/c++/v1 -I/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/17/include -I/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk/usr/include -I/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/include -F/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib ../../mainwindow.h -o moc_mainwindow.cpp
+	/Users/lumingchun/Qt6.9.1/6.9.1/macos/libexec/moc $(DEFINES) -D__APPLE__ -D__GNUC__=4 -D__APPLE_CC__ -D__cplusplus=201402L -D__APPLE_CC__=6000 -D__clang__ -D__clang_major__=17 -D__clang_minor__=0 -D__clang_patchlevel__=0 -D__GNUC__=4 -D__GNUC_MINOR__=2 -D__GNUC_PATCHLEVEL__=1 -I/Users/lumingchun/Qt6.9.1/6.9.1/macos/mkspecs/macx-clang -I/Users/lumingchun/Documents/workstuffs/coding_docs/BIG_HOMEWORK -I/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtMultimedia.framework/Headers -I/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtWidgets.framework/Headers -I/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtGui.framework/Headers -I/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtNetwork.framework/Headers -I/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtCore.framework/Headers -I. -I/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk/usr/include/c++/v1 -I/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/17/include -I/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk/usr/include -I/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/include -F/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib ../../mainwindow.h -o moc_mainwindow.cpp
+
+moc_ring_window.cpp: ../../ring_window.h \
+		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtWidgets.framework/Headers/QWidget \
+		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtWidgets.framework/Headers/qwidget.h \
+		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtCore.framework/Headers/QString \
+		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtCore.framework/Headers/qstring.h \
+		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtWidgets.framework/Headers/QDialog \
+		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtWidgets.framework/Headers/qdialog.h \
+		/Users/lumingchun/Qt6.9.1/6.9.1/macos/libexec/moc
+	/Users/lumingchun/Qt6.9.1/6.9.1/macos/libexec/moc $(DEFINES) -D__APPLE__ -D__GNUC__=4 -D__APPLE_CC__ -D__cplusplus=201402L -D__APPLE_CC__=6000 -D__clang__ -D__clang_major__=17 -D__clang_minor__=0 -D__clang_patchlevel__=0 -D__GNUC__=4 -D__GNUC_MINOR__=2 -D__GNUC_PATCHLEVEL__=1 -I/Users/lumingchun/Qt6.9.1/6.9.1/macos/mkspecs/macx-clang -I/Users/lumingchun/Documents/workstuffs/coding_docs/BIG_HOMEWORK -I/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtMultimedia.framework/Headers -I/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtWidgets.framework/Headers -I/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtGui.framework/Headers -I/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtNetwork.framework/Headers -I/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtCore.framework/Headers -I. -I/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk/usr/include/c++/v1 -I/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/17/include -I/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk/usr/include -I/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/include -F/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib ../../ring_window.h -o moc_ring_window.cpp
+
+moc_voice_control_window.cpp: ../../voice_control_window.h \
+		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtWidgets.framework/Headers/QWidget \
+		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtWidgets.framework/Headers/qwidget.h \
+		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtWidgets.framework/Headers/QPushButton \
+		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtWidgets.framework/Headers/qpushbutton.h \
+		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtCore.framework/Headers/QProcess \
+		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtCore.framework/Headers/qprocess.h \
+		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtWidgets.framework/Headers/QDialog \
+		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtWidgets.framework/Headers/qdialog.h \
+		../../task_manager.h \
+		../../task.h \
+		../../user.h \
+		/Users/lumingchun/Qt6.9.1/6.9.1/macos/libexec/moc
+	/Users/lumingchun/Qt6.9.1/6.9.1/macos/libexec/moc $(DEFINES) -D__APPLE__ -D__GNUC__=4 -D__APPLE_CC__ -D__cplusplus=201402L -D__APPLE_CC__=6000 -D__clang__ -D__clang_major__=17 -D__clang_minor__=0 -D__clang_patchlevel__=0 -D__GNUC__=4 -D__GNUC_MINOR__=2 -D__GNUC_PATCHLEVEL__=1 -I/Users/lumingchun/Qt6.9.1/6.9.1/macos/mkspecs/macx-clang -I/Users/lumingchun/Documents/workstuffs/coding_docs/BIG_HOMEWORK -I/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtMultimedia.framework/Headers -I/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtWidgets.framework/Headers -I/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtGui.framework/Headers -I/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtNetwork.framework/Headers -I/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtCore.framework/Headers -I. -I/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk/usr/include/c++/v1 -I/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/17/include -I/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.5.sdk/usr/include -I/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/include -F/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib ../../voice_control_window.h -o moc_voice_control_window.cpp
 
 compiler_moc_objc_header_make_all:
 compiler_moc_objc_header_clean:
@@ -1379,6 +1430,10 @@ main.o: ../../main.cpp ../../mainwindow.h \
 		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtWidgets.framework/Headers/QHBoxLayout \
 		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtWidgets.framework/Headers/QMessageBox \
 		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtWidgets.framework/Headers/qmessagebox.h \
+		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtCore.framework/Headers/QFileInfo \
+		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtCore.framework/Headers/qfileinfo.h \
+		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtCore.framework/Headers/QDebug \
+		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtCore.framework/Headers/qdebug.h \
 		../../task_manager.h \
 		../../task.h \
 		../../user.h \
@@ -1394,6 +1449,20 @@ main.o: ../../main.cpp ../../mainwindow.h \
 		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtWidgets.framework/Headers/QFormLayout \
 		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtWidgets.framework/Headers/qformlayout.h \
 		../../reminder.h \
+		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtWidgets.framework/Headers/QWidget \
+		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtWidgets.framework/Headers/qwidget.h \
+		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtCore.framework/Headers/QObject \
+		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtCore.framework/Headers/qobject.h \
+		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtCore.framework/Headers/QTimer \
+		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtCore.framework/Headers/qtimer.h \
+		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtCore.framework/Headers/QProcess \
+		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtCore.framework/Headers/qprocess.h \
+		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtGui.framework/Headers/QCloseEvent \
+		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtGui.framework/Headers/qevent.h \
+		../../ring_window.h \
+		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtCore.framework/Headers/QString \
+		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtCore.framework/Headers/qstring.h \
+		../../voice_control_window.h \
 		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtWidgets.framework/Headers/QApplication \
 		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtWidgets.framework/Headers/qapplication.h \
 		../../login_dialog.h
@@ -1403,12 +1472,33 @@ reminder.o: ../../reminder.cpp ../../reminder.h \
 		../../task_manager.h \
 		../../task.h \
 		../../user.h \
-		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtMultimedia.framework/Headers/QMediaPlayer \
-		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtMultimedia.framework/Headers/qmediaplayer.h \
-		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtMultimedia.framework/Headers/QAudioOutput \
-		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtMultimedia.framework/Headers/qaudiooutput.h \
-		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtCore.framework/Headers/QUrl \
-		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtCore.framework/Headers/qurl.h
+		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtWidgets.framework/Headers/QDialog \
+		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtWidgets.framework/Headers/qdialog.h \
+		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtWidgets.framework/Headers/QLineEdit \
+		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtWidgets.framework/Headers/qlineedit.h \
+		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtWidgets.framework/Headers/QPushButton \
+		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtWidgets.framework/Headers/qpushbutton.h \
+		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtWidgets.framework/Headers/QVBoxLayout \
+		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtWidgets.framework/Headers/qboxlayout.h \
+		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtWidgets.framework/Headers/QWidget \
+		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtWidgets.framework/Headers/qwidget.h \
+		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtWidgets.framework/Headers/QMessageBox \
+		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtWidgets.framework/Headers/qmessagebox.h \
+		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtCore.framework/Headers/QObject \
+		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtCore.framework/Headers/qobject.h \
+		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtCore.framework/Headers/QTimer \
+		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtCore.framework/Headers/qtimer.h \
+		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtCore.framework/Headers/QProcess \
+		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtCore.framework/Headers/qprocess.h \
+		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtGui.framework/Headers/QCloseEvent \
+		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtGui.framework/Headers/qevent.h \
+		../../ring_window.h \
+		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtCore.framework/Headers/QString \
+		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtCore.framework/Headers/qstring.h \
+		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtWidgets.framework/Headers/QApplication \
+		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtWidgets.framework/Headers/qapplication.h \
+		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtCore.framework/Headers/QDebug \
+		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtCore.framework/Headers/qdebug.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o reminder.o ../../reminder.cpp
 
 task.o: ../../task.cpp ../../task.h \
@@ -1419,12 +1509,56 @@ task.o: ../../task.cpp ../../task.h \
 
 task_manager.o: ../../task_manager.cpp ../../task.h \
 		../../user.h \
-		../../task_manager.h
+		../../task_manager.h \
+		../../crypto.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o task_manager.o ../../task_manager.cpp
 
 user.o: ../../user.cpp ../../user.h \
 		../../crypto.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o user.o ../../user.cpp
+
+ring_window.o: ../../ring_window.cpp ../../ring_window.h \
+		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtWidgets.framework/Headers/QWidget \
+		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtWidgets.framework/Headers/qwidget.h \
+		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtCore.framework/Headers/QString \
+		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtCore.framework/Headers/qstring.h \
+		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtWidgets.framework/Headers/QDialog \
+		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtWidgets.framework/Headers/qdialog.h \
+		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtWidgets.framework/Headers/QVBoxLayout \
+		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtWidgets.framework/Headers/qboxlayout.h \
+		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtWidgets.framework/Headers/QPushButton \
+		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtWidgets.framework/Headers/qpushbutton.h \
+		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtCore.framework/Headers/QTimer \
+		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtCore.framework/Headers/qtimer.h \
+		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtGui.framework/Headers/QCloseEvent \
+		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtGui.framework/Headers/qevent.h \
+		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtCore.framework/Headers/QDebug \
+		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtCore.framework/Headers/qdebug.h \
+		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtWidgets.framework/Headers/QLabel \
+		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtWidgets.framework/Headers/qlabel.h
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o ring_window.o ../../ring_window.cpp
+
+voice_control_window.o: ../../voice_control_window.cpp ../../voice_control_window.h \
+		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtWidgets.framework/Headers/QWidget \
+		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtWidgets.framework/Headers/qwidget.h \
+		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtWidgets.framework/Headers/QPushButton \
+		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtWidgets.framework/Headers/qpushbutton.h \
+		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtCore.framework/Headers/QProcess \
+		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtCore.framework/Headers/qprocess.h \
+		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtWidgets.framework/Headers/QDialog \
+		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtWidgets.framework/Headers/qdialog.h \
+		../../task_manager.h \
+		../../task.h \
+		../../user.h \
+		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtWidgets.framework/Headers/QVBoxLayout \
+		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtWidgets.framework/Headers/qboxlayout.h \
+		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtCore.framework/Headers/QDateTime \
+		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtCore.framework/Headers/qdatetime.h \
+		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtCore.framework/Headers/QDir \
+		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtCore.framework/Headers/qdir.h \
+		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtWidgets.framework/Headers/QLabel \
+		/Users/lumingchun/Qt6.9.1/6.9.1/macos/lib/QtWidgets.framework/Headers/qlabel.h
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o voice_control_window.o ../../voice_control_window.cpp
 
 moc_addtask_dialog.o: moc_addtask_dialog.cpp 
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o moc_addtask_dialog.o moc_addtask_dialog.cpp
@@ -1434,6 +1568,12 @@ moc_login_dialog.o: moc_login_dialog.cpp
 
 moc_mainwindow.o: moc_mainwindow.cpp 
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o moc_mainwindow.o moc_mainwindow.cpp
+
+moc_ring_window.o: moc_ring_window.cpp 
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o moc_ring_window.o moc_ring_window.cpp
+
+moc_voice_control_window.o: moc_voice_control_window.cpp 
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o moc_voice_control_window.o moc_voice_control_window.cpp
 
 ####### Install
 

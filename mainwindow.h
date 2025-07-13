@@ -41,10 +41,12 @@ public:
         // —— 按钮
         btnAdd = new QPushButton("添加任务");
         btnDel = new QPushButton("删除任务");
+        btnChange = new QPushButton("更改任务");
         QPushButton *btnVoice = new QPushButton("语音输入(Beta)");
         auto *btnBar = new QHBoxLayout;
         btnBar->addWidget(btnAdd);
         btnBar->addWidget(btnDel);
+        btnBar->addWidget(btnChange);
         btnBar->addWidget(btnVoice);
 
         auto *lay = new QVBoxLayout;
@@ -63,6 +65,7 @@ public:
         connect(btnVoice, &QPushButton::clicked, this, &MainWindow::onVoice);
         connect(btnAdd, &QPushButton::clicked, this, &MainWindow::onAdd);
         connect(btnDel, &QPushButton::clicked, this, &MainWindow::onDel);
+        connect(btnChange, &QPushButton::clicked, this, &MainWindow::onChange);
     }
 
 
@@ -71,7 +74,7 @@ private slots:
         AddTaskDialog dlg(this);
         if (dlg.exec() != QDialog::Accepted)
             return;
-        QString name = dlg.findChild<QLineEdit*>()->text().trimmed(); //输入对话框中的第一项，用trimmed去掉空格后返回
+        QString name = dlg.editName->text().trimmed(); //输入对话框中的第一项，用trimmed去掉空格后返回
         if (name.isEmpty()) {
             QMessageBox::warning(this, "错误", "任务名称不能为空！");
             return;
@@ -116,6 +119,41 @@ private slots:
 
     }
 
+    void onChange(){
+        //获取选中任务的id，方便后期做修改
+        auto sel = table->selectedItems();
+        if (sel.isEmpty()) {
+            QMessageBox::warning(this, "错误", "请先选中一个任务！");
+            return;
+        }
+        std::string id = sel.at(0)->text().toStdString();
+        Task task_to_change = tm.getTask(id);
+
+        ChangeTaskDialog dlg = ChangeTaskDialog(task_to_change, this);
+        if (dlg.exec() != QDialog::Accepted)
+            return;
+
+        std::string new_name = dlg.editName->text().toStdString();
+        std::string new_start_time = dlg.dtStart->dateTime().toString("yyyy-MM-dd HH:mm").toStdString();
+        std::string new_reminder_time = dlg.dtRemind->dateTime().toString("yyyy-MM-dd HH:mm").toStdString();
+        Priority new_priority = stringToPriority(dlg.comboPrio->currentText().toStdString());
+        Category new_category = stringToCategory(dlg.comboCat->currentText().toStdString());
+        QString name = dlg.editName->text().trimmed(); //输入对话框中的第一项，用trimmed去掉空格后返回
+        if (name.isEmpty()) {
+            QMessageBox::warning(this, "错误", "任务名称不能为空！");
+            return;
+        }
+        tm.setName(id, new_name);
+        tm.setStartTime(id, new_start_time);
+        tm.setReminderTime(id, new_reminder_time);
+        tm.setCategory(id, new_category);
+        tm.setPriority(id, new_priority);
+        tm.saveToFile();
+        refreshTable();
+
+
+    }
+
 private:
     void refreshTable() {
         const auto &tasks = tm.get_task_list();  // 全部
@@ -142,6 +180,7 @@ private:
     QTableWidget *table;
     QPushButton  *btnAdd;
     QPushButton  *btnDel;
+    QPushButton *btnChange;
 
     // — 数据
     TaskManager tm;

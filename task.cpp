@@ -102,3 +102,19 @@ Task Task::deserialize(const string& line) { //从字符串读取任务
     task.category = stringToCategory(tokens[5]); // 将字符串转换为枚举类型
     return task; // 返回解析后的任务对象
 }
+
+void Task::setName(const std::string& new_name){
+    this->name = new_name;
+}
+void Task::setStartTime(const std::string& new_start_time){
+    this->start_time = new_start_time;
+}
+void Task::setReminderTime(const std::string& new_reminder_time){
+    this->reminder_time = new_reminder_time;
+}
+void Task::setPriority(Priority p){
+    this->priority = p;
+}
+void Task::setCategory(Category c){
+    this->category = c;
+}
