@@ -1,5 +1,4 @@
 #pragma once
-
 #include <QMainWindow>
 #include <QTableWidget>
 #include <QHeaderView>
@@ -14,13 +13,17 @@
 #include "addtask_dialog.h"
 #include "task.h"
 #include "reminder.h"
+#include <iostream>
+#include <unistd.h>
+#include <signal.h>
 #include "ring_window.h"
 #include "voice_control_window.h"
+
 class MainWindow : public QMainWindow {
     Q_OBJECT
 
 public:
-    explicit MainWindow(const std::string &user, QWidget *parent = nullptr)
+        explicit MainWindow(const std::string &user, QWidget *parent = nullptr)
         : QMainWindow(parent)
         , tm(user)
         , myreminder(&tm)
@@ -62,6 +65,7 @@ public:
         connect(btnDel, &QPushButton::clicked, this, &MainWindow::onDel);
     }
 
+
 private slots:
     void onAdd() {
         AddTaskDialog dlg(this);
@@ -88,11 +92,13 @@ private slots:
             QDateTime lastModified = fileInfo.lastModified();
             // 检查是否在最近5秒内修改
             if (lastModified.secsTo(QDateTime::currentDateTime()) < 5) {
-                tm.voice2task("record.wav");
-                refreshTable();
-                QMessageBox::information(this, "完成", "语音任务上传成功！");
-                return;
-            }
+                if(tm.voice2task("record.wav")){
+                    refreshTable();
+                    QMessageBox::information(this, "完成", "语音任务上传成功！");
+                    return;}
+                else {
+                    QMessageBox::warning(this, "错误", "识别语音内容失败，请检查麦克风可用性后重试！");
+                    return;}            }
 
         }}
     void onDel() {

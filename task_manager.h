@@ -14,9 +14,7 @@ std::string getCurrentTime();
 std::string getDate();
 std::string getTime();
 
-
-
-class TaskManager {
+class TaskManager{
 private:
     std::string username;
     std::vector<Task> task_list;
@@ -33,7 +31,6 @@ public:
     void saveToFile() const;
     std::vector<Task> get_task_list() const;
     bool isUnique(const Task& task);
-    void voice2task(const std::string& voice_file);//根据传入的音频文件的内容，向队列里添加一个task对象
+    bool voice2task(const std::string& voice_file);//根据传入的音频文件的内容，向队列里添加一个task对象
 };
-
 #endif 

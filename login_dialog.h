@@ -41,14 +41,15 @@ private slots:
 
 
         User user = User(u, p);
-        if (user.verifyPassword(p) == 0){
+        int flag = user.verifyPassword(p);
+        if (flag == 0){
             //std::cout << "密码错误" << std::endl;
             QMessageBox::warning(this, "警告", "密码错误");
             editUser ->clear();
             editPwd  ->clear();
         }
-        else if (user.verifyPassword(p) == 2) {
-            QMessageBox::information(this, "成功", "新用户创建成功");
+        else if (flag == 2) {
+            QMessageBox::information(this, "成功", "未找到该用户，已为您创建新用户");
             accept();
             loggedUser = u;
         }
