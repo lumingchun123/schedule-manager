@@ -16,9 +16,12 @@
 #include <iostream>
 #include <unistd.h>
 #include <signal.h>
+#include "progressing.h"
 #include "ring_window.h"
 #include "voice_control_window.h"
-
+#include "voice2task.h"
+#include <QProgressBar>
+#include <QTimer>
 class MainWindow : public QMainWindow {
     Q_OBJECT
 
@@ -66,8 +69,8 @@ public:
         connect(btnAdd, &QPushButton::clicked, this, &MainWindow::onAdd);
         connect(btnDel, &QPushButton::clicked, this, &MainWindow::onDel);
         connect(btnChange, &QPushButton::clicked, this, &MainWindow::onChange);
-    }
 
+    }
 
 private slots:
     void onAdd() {
@@ -95,13 +98,54 @@ private slots:
             QDateTime lastModified = fileInfo.lastModified();
             // 检查是否在最近5秒内修改
             if (lastModified.secsTo(QDateTime::currentDateTime()) < 5) {
-                if(tm.voice2task("record.wav")){
+                /*if(tm.voice2task("record.wav")){
                     refreshTable();
                     QMessageBox::information(this, "完成", "语音任务上传成功！");
                     return;}
                 else {
                     QMessageBox::warning(this, "错误", "识别语音内容失败，请检查麦克风可用性后重试！");
-                    return;}            }
+                    return;} */
+                Worker *worker = new Worker(nullptr,&tm);
+                QThread *thread = new QThread;
+                ProgressDialog *progressDialog = new ProgressDialog(this);
+                worker->moveToThread(thread);
+                connect(thread, &QThread::started, worker, &Worker::doWork);
+                connect(worker, &Worker::finished, thread, &QThread::quit);
+                connect(thread, &QThread::finished, worker, &QObject::deleteLater);
+                connect(thread, &QThread::finished, thread, &QObject::deleteLater);
+
+                // 更新进度
+                connect(worker, &Worker::progressChanged, progressDialog, &ProgressDialog::updateProgress);
+                QTimer *timer = new QTimer;
+                timer->setSingleShot(true); // 只触发一次
+                timer->start(5000);          // !这里设置5秒超时，仅为演示作用，实际处理应设置为20-30秒无响应再提示超时。
+                // 完成时关闭进度窗口
+                connect(worker, &Worker::finished, this, [this, progressDialog, thread](bool success) {
+                    progressDialog->close();
+                    progressDialog->deleteLater();
+                    thread->quit();
+                    thread->wait();
+
+                    if (success) {
+                        QMessageBox::information(this, "成功", "任务已添加！");
+                        refreshTable();
+                    } else {
+                        QMessageBox::warning(this, "失败", "语音处理失败,请检查麦克风可用性后重试。");
+                    }
+                });
+                QObject::connect(timer, &QTimer::timeout, [thread, worker, progressDialog]() {
+                    if (thread->isRunning()) {
+                        progressDialog->close();
+                        QMessageBox::warning(nullptr, "失败", "语音处理超时,请检查麦克风可用性后重试。");
+                        thread->quit();
+                    }
+                });
+                thread->start();
+                progressDialog->show();
+
+                QMetaObject::invokeMethod(worker, "voice2task",
+                                          Q_ARG(QString, QString::fromStdString("record.wav")));
+            }
 
         }}
     void onDel() {
@@ -181,7 +225,6 @@ private:
     QPushButton  *btnAdd;
     QPushButton  *btnDel;
     QPushButton *btnChange;
-
     // — 数据
     TaskManager tm;
     Reminder myreminder;

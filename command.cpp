@@ -116,11 +116,11 @@ void CommandHandler::executeCommand(User& user, TaskManager& tm, vector<string>&
                 cout << task.toString() << endl;
             }
         }
-    } else if (command == "voicemode"){
+    } /*else if (command == "voicemode"){
         string file_name = token[1];
         tm.voice2task(file_name);
         cout << file_name << " has been successfully added to your task list." << endl;
-    }
+    }*/
     else {
         cout << "Unknown command: " << command << endl;
     }

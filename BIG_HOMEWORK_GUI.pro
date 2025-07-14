@@ -19,6 +19,7 @@ SOURCES += \
     task_manager.cpp \
     user.cpp    \
     ring_window.cpp \
+    voice2task.cpp \
     voice_control_window.cpp
 HEADERS += \
     addtask_dialog.h \
@@ -26,12 +27,14 @@ HEADERS += \
     crypto.h \
     login_dialog.h \
     mainwindow.h \
+    progressing.h \
     reminder.h \
     task.h \
     task_manager.h \
     ring_window.h \
     user.h \
     voice_control_window.h \
+    voice2task.h
 
 
 
@@ -41,3 +44,5 @@ FORMS +=
 qnx: target.path = /tmp/$${TARGET}/bin
 else: unix:!android: target.path = /opt/$${TARGET}/bin
 !isEmpty(target.path): INSTALLS += target
+
+

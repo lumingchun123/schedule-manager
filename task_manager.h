@@ -37,6 +37,6 @@ public:
     void saveToFile() const;
     std::vector<Task> get_task_list() const;
     bool isUnique(const Task& task);
-    bool voice2task(const std::string& voice_file);//根据传入的音频文件的内容，向队列里添加一个task对象
+   // bool voice2task(const std::string& voice_file);//根据传入的音频文件的内容，向队列里添加一个task对象
 };
 #endif 

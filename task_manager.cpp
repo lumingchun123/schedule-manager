@@ -150,38 +150,6 @@ bool TaskManager::isUnique(const Task& task){//遍历list，先比较任务名�
     return true;
 }
 
-
-
-
-
-bool TaskManager::voice2task(const string& voice_file){//根据传入的音频文件的内容，向队列里添加一个task对象
-    Task t;
-    string cmd_raw;
-    string cmd_parsed;
-    string whisper_prompt = "whisper ./data/" + voice_file + " --language Chinese --model base --output_format txt --output_dir ./data";
-    //string whisper_prompt = "whisper ./data/test1.mp3 --language Chinese --model tiny --output_format txt --output_dir ./data";
-    system(whisper_prompt.c_str());
-    system("tr -d '\n' < ./data/record.txt > ./data/record_update.txt"); //把whisper生成的文本转换为一行，方便getline读取
-    ifstream fin("./data/record_update.txt");
-    if (fin && fin.peek() != EOF){ //如果语音内容为空，则返回
-        getline(fin, cmd_raw);
-    }
-    else return false;
-    fin.close();
-    string parser_prompt = "/home/noraneko/.pyenv/shims/python3 cmd_parser.py "+cmd_raw+" "+getCurrentTime();
-    system(parser_prompt.c_str());//这里这个system不能直接把string对象传进去，所以加了一步转换
-    ifstream fin2("./data/cmd_parsed.txt");
-    if (fin2 && fin2.peek()!='0'){ //deepseek判断任务无法识别时，会返回0作标识，读取到0说明任务识别失败。
-        getline(fin2,cmd_parsed);
-    }
-    else return false;
-    string cmd=generateId(cmd_parsed)+","+cmd_parsed;
-    cout<<"cmd_parsed: "<<cmd<<endl; //加上id才能正确读取
-    t = Task::deserialize(cmd);
-    addTask(t);
-    return true;
-}
-
 void TaskManager::setName(const std::string& id, const std::string& new_name){
     for (int i=0;i<task_list.size();i++){
         if (task_list[i].getId() == id){
@@ -228,3 +196,30 @@ Task TaskManager::getTask(const std::string& id){
     }
     return result;
 }
+/*bool TaskManager::voice2task(const string& voice_file){//根据传入的音频文件的内容，向队列里添加一个task对象
+    Task t;
+    string cmd_raw;
+    string cmd_parsed;
+    string whisper_prompt = "whisper ./data/" + voice_file + " --language Chinese --model base --output_format txt --output_dir ./data";
+    //string whisper_prompt = "whisper ./data/test1.mp3 --language Chinese --model tiny --output_format txt --output_dir ./data";
+    system(whisper_prompt.c_str());
+    system("tr -d '\n' < ./data/record.txt > ./data/record_update.txt"); //把whisper生成的文本转换为一行，方便getline读取
+    ifstream fin("./data/record_update.txt");
+    if (fin && fin.peek() != EOF){ //如果语音内容为空，则返回
+        getline(fin, cmd_raw);
+    }
+    else return false;
+    fin.close();
+    string parser_prompt = "/home/noraneko/.pyenv/shims/python3 cmd_parser.py "+cmd_raw+" "+getCurrentTime();
+    system(parser_prompt.c_str());//这里这个system不能直接把string对象传进去，所以加了一步转换
+    ifstream fin2("./data/cmd_parsed.txt");
+    if (fin2 && fin2.peek()!='0'){ //deepseek判断任务无法识别时，会返回0作标识，读取到0说明任务识别失败。
+        getline(fin2,cmd_parsed);
+    }
+    else return false;
+    string cmd=generateId(cmd_parsed)+","+cmd_parsed;
+    cout<<"cmd_parsed: "<<cmd<<endl; //加上id才能正确读取
+    t = Task::deserialize(cmd);
+    addTask(t);
+    return true;
+}*/
