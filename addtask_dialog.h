@@ -6,13 +6,13 @@
 #include <QPushButton>
 #include <QVBoxLayout>
 #include <QFormLayout>
-#include "task.h"            // 你已有的 Task 类
+#include "task.h"            // 已有的 Task 类
 
-class AddTaskDialog : public QDialog
+class AddTaskDialog : public QDialog //继承自 QDialog 类
 {
     Q_OBJECT
 public:
-    explicit AddTaskDialog(QWidget *parent = nullptr)
+    explicit AddTaskDialog(QWidget *parent = nullptr) //explicit 不允许隐式转换，构造函数构造出一个对话框
         : QDialog(parent)
     {
         setWindowTitle("添加任务");
@@ -42,15 +42,15 @@ public:
         resize(1500, 700);
     }
 
-    Task buildTask() const
+    Task buildTask() const //构建一个 Task 对象
     {
         Task t(editName->text().toStdString(),
                dtStart ->dateTime().toString("yyyy-MM-dd HH:mm").toStdString(),
                dtRemind->dateTime().toString("yyyy-MM-dd HH:mm").toStdString()
                );
-        t.priority = stringToPriority(comboPrio->currentText().toStdString());
+        t.priority = stringToPriority(comboPrio->currentText().toStdString()); 
+        //comboPrio 是一个下拉框，获取当前选中的文本并转换为 Priority 枚举类型
         t.category = stringToCategory(comboCat->currentText().toStdString());
-
         return t;
     }
 
@@ -62,7 +62,7 @@ public:
     QComboBox      *comboCat;
 };
 
-class ChangeTaskDialog : public QDialog
+class ChangeTaskDialog : public QDialog //更改任务的实现与添加任务类似
 {
     Q_OBJECT
 public:

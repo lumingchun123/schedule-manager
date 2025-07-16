@@ -29,7 +29,7 @@ private:
     QPushButton *btnSnooze;
     QPushButton *btnDismiss;
 
-    pid_t musicPid{-1};
+    pid_t musicPid=-1; // 音乐播放进程ID
     static QString musicFile;
     static AlarmRing* currentAlarm;
 };

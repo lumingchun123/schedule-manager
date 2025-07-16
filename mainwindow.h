@@ -32,7 +32,7 @@ public:
         , myreminder(&tm)
     {
         setWindowTitle("MySchedule - " + QString::fromStdString(user));
-        myreminder.start();
+        myreminder.start(); //提醒线程在整个任务开始就启动
         // —— 表格
         table = new QTableWidget(0, 6, this);
         QStringList headers = { "ID", "名称", "开始时间","提醒时间", "优先级", "分类" };
@@ -92,11 +92,11 @@ private slots:
     }
     void onVoice(){
         VoiceControlWindow vcw(this);
-        vcw.exec();
+        vcw.exec();  //弹出语音控制窗口
         QFileInfo fileInfo("./data/record.wav");
         if (fileInfo.exists()) {
             QDateTime lastModified = fileInfo.lastModified();
-            // 检查是否在最近5秒内修改
+            // 检查是否在最近5秒内修改，若修改认为新录音已更新
             if (lastModified.secsTo(QDateTime::currentDateTime()) < 5) {
                 /*if(tm.voice2task("record.wav")){
                     refreshTable();
@@ -107,7 +107,7 @@ private slots:
                     return;} */
                 Worker *worker = new Worker(nullptr,&tm);
                 QThread *thread = new QThread;
-                ProgressDialog *progressDialog = new ProgressDialog(this);
+                ProgressDialog *progressDialog = new ProgressDialog(this); // 创建进度对话框
                 worker->moveToThread(thread);
                 connect(thread, &QThread::started, worker, &Worker::doWork);
                 connect(worker, &Worker::finished, thread, &QThread::quit);
@@ -115,11 +115,11 @@ private slots:
                 connect(thread, &QThread::finished, thread, &QObject::deleteLater);
 
                 // 更新进度
-                connect(worker, &Worker::progressChanged, progressDialog, &ProgressDialog::updateProgress);
+                connect(worker, &Worker::progressChanged, progressDialog, &ProgressDialog::updateProgress);//发送者-信号-接收者-槽函数
                 QTimer *timer = new QTimer;
                 timer->setSingleShot(true); // 只触发一次
                 timer->start(5000);          // !这里设置5秒超时，仅为演示作用，实际处理应设置为20-30秒无响应再提示超时。
-                // 完成时关闭进度窗口
+                
                 connect(worker, &Worker::finished, this, [this, progressDialog, thread](bool success) {
                     progressDialog->close();
                     progressDialog->deleteLater();
@@ -132,7 +132,7 @@ private slots:
                     } else {
                         QMessageBox::warning(this, "失败", "语音处理失败,请检查麦克风可用性后重试。");
                     }
-                });
+                });// 完成时的操作
                 QObject::connect(timer, &QTimer::timeout, [thread, worker, progressDialog]() {
                     if (thread->isRunning()) {
                         progressDialog->close();
@@ -145,7 +145,8 @@ private slots:
 
                 QMetaObject::invokeMethod(worker, "voice2task",
                                           Q_ARG(QString, QString::fromStdString("record.wav")));
-            }
+           // 从主线程通知worker开始处理语音文件
+                                        }
 
         }}
     void onDel() {
@@ -191,7 +192,7 @@ private slots:
         tm.setStartTime(id, new_start_time);
         tm.setReminderTime(id, new_reminder_time);
         tm.setCategory(id, new_category);
-        tm.setPriority(id, new_priority);
+        tm.setPriority(id, new_priority); //直接通过tm对象修改任务的属性
         tm.saveToFile();
         refreshTable();
 
