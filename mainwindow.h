@@ -45,7 +45,7 @@ public:
         btnAdd = new QPushButton("添加任务");
         btnDel = new QPushButton("删除任务");
         btnChange = new QPushButton("更改任务");
-        QPushButton *btnVoice = new QPushButton("语音输入(Beta)");
+        btnVoice = new QPushButton("语音输入(Beta)");
         auto *btnBar = new QHBoxLayout;
         btnBar->addWidget(btnAdd);
         btnBar->addWidget(btnDel);
@@ -82,7 +82,7 @@ private slots:
             QMessageBox::warning(this, "错误", "任务名称不能为空！");
             return;
         }
-        else if(name.contains(',') || name.contains('，')){
+        else if(name.contains(',')){
             QMessageBox::warning(this, "错误", "任务名称不能包含逗号！"); //防止任务名中有逗号影响deserialize执行
             return;
         }
@@ -95,70 +95,44 @@ private slots:
         tm.saveToFile();
         refreshTable();
     }
-    void onVoice(){
-        VoiceControlWindow vcw(this);
-        vcw.exec();  //弹出语音控制窗口
-        QFileInfo fileInfo("./data/record.wav");
-        if (fileInfo.exists()) {
-            QDateTime lastModified = fileInfo.lastModified();
-            // 检查是否在最近5秒内修改，若修改认为新录音已更新
-            if (lastModified.secsTo(QDateTime::currentDateTime()) < 5) {
-                /*if(tm.voice2task("record.wav")){
+    void onVoice() {
+        VoiceControlWindow *vcw = new VoiceControlWindow(this, &tm);
+
+        // 只在 recordingFinished 时启动 Worker
+        connect(vcw, &VoiceControlWindow::recordingFinished, this, [this]() {
+            Worker *worker = new Worker(nullptr, &tm);
+            QThread *thread = new QThread;
+            ProgressDialog *progressDialog = new ProgressDialog(this);
+
+            worker->moveToThread(thread);
+
+            connect(thread, &QThread::started, worker, &Worker::doWork);
+            connect(worker, &Worker::finished, thread, &QThread::quit);
+            connect(thread, &QThread::finished, worker, &QObject::deleteLater);
+            connect(thread, &QThread::finished, thread, &QObject::deleteLater);
+
+            connect(worker, &Worker::progressChanged, progressDialog, &ProgressDialog::updateProgress);
+
+            connect(worker, &Worker::finished, this, [this, progressDialog, thread](bool success) {
+                progressDialog->close();
+                progressDialog->deleteLater();
+                thread->wait();
+                if (success) {
+                    QMessageBox::information(this, "成功", "任务已添加！");
                     refreshTable();
-                    QMessageBox::information(this, "完成", "语音任务上传成功！");
-                    return;}
-                else {
-                    QMessageBox::warning(this, "错误", "识别语音内容失败，请检查麦克风可用性后重试！");
-                    return;} */ 
-                //单线程处理产生卡顿，改为多线程处理
-                Worker *worker = new Worker(nullptr,&tm); //worker类在voice2task.h中定义，是专门为处理多线程语音转文字而开辟的
-                QThread *thread = new QThread; // 创建一个新线程
-                ProgressDialog *progressDialog = new ProgressDialog(this); // 创建进度对话框
-                worker->moveToThread(thread); 
-                connect(thread, &QThread::started, worker, &Worker::doWork);
-                connect(worker, &Worker::finished, thread, &QThread::quit);
-                connect(thread, &QThread::finished, worker, &QObject::deleteLater);
-                connect(thread, &QThread::finished, thread, &QObject::deleteLater);
+                } else {
+                    QMessageBox::warning(this, "失败", "未识别到有效内容,请检查麦克风可用性后重试。");
+                }
+            });
 
-                // 更新进度
-                connect(worker, &Worker::progressChanged, progressDialog, &ProgressDialog::updateProgress);//发送者-信号-接收者-槽函数
-                QTimer *timer = new QTimer;
-                timer->setSingleShot(true); // 只触发一次
-                timer->start(20000);          // !这里设置5秒超时，仅为演示作用，实际处理应设置为20-30秒无响应再提示超时。
-                
-                connect(worker, &Worker::finished, this, [this, progressDialog, thread](bool success) { //worker发射 finished信号时执行的操作
-                    //定义了一个lambda函数，接收一个bool类型的参数success进行关闭线程和窗口操作
-                    progressDialog->close();
-                    progressDialog->deleteLater();
-                    thread->quit();
-                    thread->wait(); 
-                    //修改：不加wait会导致线程未结束就删除了worker对象，可能引发崩溃
-                    if (success) {
-                        QMessageBox::information(this, "成功", "任务已添加！");
-                        refreshTable();
-                    } else {
-                        QMessageBox::warning(this, "失败", "未识别到有效内容,请检查麦克风可用性后重试。");
-                    }
-                });// 完成时的操作
-                QObject::connect(timer, &QTimer::timeout, [thread, worker, progressDialog]() { //QTimer超时后执行的操作
-                    //如果线程还在运行，关闭进度对话框并提示超时
-                    if (thread->isRunning()) {
-                        progressDialog->close();
-                        QMessageBox::warning(nullptr, "失败", "语音处理超时,请注意不要输入太长的音频。");
-                        thread->quit();
-                    }
-                });
-                //以上是连接信号和槽函数的部分
-                //开始线程处理语音文件
-                thread->start();
-                progressDialog->show();
+            thread->start();
+            progressDialog->show();
+           // QMetaObject::invokeMethod(worker, "voice2task", Q_ARG(QString, QString::fromStdString("record.wav")));
+        });
+        vcw->exec();
+    }
 
-                QMetaObject::invokeMethod(worker, "voice2task",
-                                          Q_ARG(QString, QString::fromStdString("record.wav")));
-           // 从主线程通知worker开始处理语音文件
-                                        }
 
-        }}
     void onDel() {
         auto sel = table->selectedItems();
         if (sel.isEmpty()) return;
@@ -197,7 +171,7 @@ private slots:
             QMessageBox::warning(this, "错误", "任务名称不能为空！");
             return;
         }
-        else if(name.contains(',') || name.contains('，')){
+        else if(name.contains(',')){
             QMessageBox::warning(this, "错误", "任务名称不能包含逗号！");
             return;
         }
@@ -239,7 +213,9 @@ private:
     QPushButton  *btnAdd;
     QPushButton  *btnDel;
     QPushButton *btnChange;
+    QPushButton *btnVoice;
     // — 数据
     TaskManager tm;
     Reminder myreminder;
 };
+

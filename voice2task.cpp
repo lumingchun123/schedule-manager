@@ -2,6 +2,7 @@
 #include "task_manager.h"
 #include "voice2task.h"
 #include "crypto.h"
+#include<QDebug>
 using namespace std;
 Worker::Worker(QObject *parent,TaskManager *tmp)
     : QObject(parent),tm(tmp){

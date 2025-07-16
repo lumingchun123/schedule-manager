@@ -27,6 +27,8 @@ private:
     bool isRecording;
     QProcess *recordProcess;
     TaskManager *tm;
+signals:
+    void recordingFinished();
 };
 
 #endif

@@ -1,5 +1,5 @@
 #include "voice_control_window.h"
-
+#include<QDebug>
 VoiceControlWindow::VoiceControlWindow(QWidget *parent, TaskManager *tm): QDialog(parent), isRecording(false), recordProcess(nullptr),tm(tm) {
     this->setWindowTitle("语音输入模式(Beta)");
     this->resize(900, 450);
@@ -19,11 +19,11 @@ VoiceControlWindow::VoiceControlWindow(QWidget *parent, TaskManager *tm): QDialo
 
 void VoiceControlWindow::onRecordButtonClicked() {
     if (!isRecording) {
-        // 开始录音
+        //开始录音
         QString fileName = "./data/record.wav";
         recordProcess = new QProcess(this);
         QStringList arguments;
-        arguments << "-f" << "cd" << "-t" << "wav" << fileName ; //强制覆盖已有的record文件
+        arguments << "-f" << "cd" << "-t" << "wav" << fileName;
         recordProcess->start("arecord", arguments);
 
         recordButton->setText("结束录音并提交");
@@ -36,9 +36,15 @@ void VoiceControlWindow::onRecordButtonClicked() {
             recordProcess->waitForFinished();
             delete recordProcess;
             recordProcess = nullptr;
-            this->close();
-        }    }
+        }
+        if (isRecording) { //
+            emit recordingFinished();
+            isRecording = false;
+        }
+        this->close();
+    }
 }
+
 
 void VoiceControlWindow::onBackButtonClicked() { //回到主窗口
     this->close();

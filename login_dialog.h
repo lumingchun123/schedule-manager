@@ -5,7 +5,7 @@
 #include <QVBoxLayout>
 #include <QFormLayout>
 #include <QMessageBox>
-#include "user.h"            // 你已有的 User 类
+#include "user.h"            // 已有的 User 类
 
 class LoginDialog : public QDialog
 {
