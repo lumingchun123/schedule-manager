@@ -1,10 +1,7 @@
 #include "voice_control_window.h"
-#include <QVBoxLayout>
-#include <QDateTime>
-#include <QDir>
-#include <QLabel>
+
 VoiceControlWindow::VoiceControlWindow(QWidget *parent, TaskManager *tm): QDialog(parent), isRecording(false), recordProcess(nullptr),tm(tm) {
-    this->setWindowTitle("语音输入模式(beta)");
+    this->setWindowTitle("语音输入模式(Beta)");
     this->resize(900, 450);
 
     recordButton = new QPushButton("开始录音", this);
@@ -18,7 +15,7 @@ VoiceControlWindow::VoiceControlWindow(QWidget *parent, TaskManager *tm): QDialo
 
     connect(recordButton, &QPushButton::clicked, this, &VoiceControlWindow::onRecordButtonClicked);
     connect(backButton, &QPushButton::clicked, this, &VoiceControlWindow::onBackButtonClicked);
-}
+} //窗口构造函数，初始化按钮和布局
 
 void VoiceControlWindow::onRecordButtonClicked() {
     if (!isRecording) {
@@ -43,6 +40,6 @@ void VoiceControlWindow::onRecordButtonClicked() {
         }    }
 }
 
-void VoiceControlWindow::onBackButtonClicked() {
+void VoiceControlWindow::onBackButtonClicked() { //回到主窗口
     this->close();
 }

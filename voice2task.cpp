@@ -18,10 +18,11 @@ void Worker::voice2task(const QString &voiceFile) {
 
     string whisper_prompt = "whisper ./data/" + voice_file +
                             " --language Chinese --model base --output_format txt --output_dir ./data";
-    emit progressChanged(30);
+    emit progressChanged(30); // 进度更新
+    // 调用whisper命令行工具进行语音识别
 
     system(whisper_prompt.c_str());
-    emit progressChanged(50);
+    emit progressChanged(50); 
 
     system("tr -d '\n' < ./data/record.txt > ./data/record_update.txt");
     ifstream fin("./data/record_update.txt");

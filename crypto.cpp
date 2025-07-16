@@ -1,7 +1,4 @@
 #include "crypto.h"
-#include <functional>
-#include <string>
-#include <iostream>
 using namespace std;
 
 string myhash(const string& s){

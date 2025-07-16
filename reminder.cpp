@@ -1,8 +1,5 @@
 #include "reminder.h"
 #include "task_manager.h"
-#include <mutex>
-#include <QApplication>
-#include<QDebug>
 #include "task.h"
 using namespace std;
 void ring(const char* filepath){

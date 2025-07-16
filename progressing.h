@@ -1,6 +1,6 @@
 #ifndef PROGRESSING_H
 #define PROGRESSING_H
-#pragma once
+#pragma once //编译过程中只包含一次
 #include <QDialog>
 #include <QProgressBar>
 #include <QVBoxLayout>
@@ -30,4 +30,4 @@ private:
     QProgressBar *progressBar;
 };
 
-#endif // PROGRESSING_H
+#endif

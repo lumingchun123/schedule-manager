@@ -7,6 +7,9 @@
 #include <thread>
 #include <vector>
 #include <cstdlib>
+#include <mutex>
+#include <QApplication>
+#include<QDebug>
 #include <QDialog>
 #include <QLineEdit>
 #include <QPushButton>

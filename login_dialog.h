@@ -39,25 +39,31 @@ private slots:
         const std::string u = editUser->text().trimmed().toStdString();
         const std::string p = editPwd ->text().toStdString();
 
-
-        User user = User(u, p);
-        int flag = user.verifyPassword(p);
-        if (flag == 0){
-            //std::cout << "密码错误" << std::endl;
-            QMessageBox::warning(this, "警告", "密码错误");
+        if(u.find(' ') != std::string::npos || p.find(' ') != std::string::npos || u.empty() || p.empty()) { //错误输入检测
+            QMessageBox::warning(this, "警告", "用户名或密码格式错误");
             editUser ->clear();
             editPwd  ->clear();
         }
-        else if (flag == 2) {
-            QMessageBox::information(this, "成功", "未找到该用户，已为您创建新用户");
-            accept();
-            loggedUser = u;
-        }
-        else {
-           QMessageBox::information(this, "成功", "登录成功");
-            accept();
-            loggedUser = u;
-        }
+        else{
+            User user = User(u, p);
+            int flag = user.verifyPassword(p);
+            if (flag == 0){
+              //std::cout << "密码错误" << std::endl;
+               QMessageBox::warning(this, "警告", "密码错误");
+               editUser ->clear();
+               editPwd  ->clear();
+           }
+
+           else if (flag == 2) {
+               QMessageBox::information(this, "成功", "未找到该用户，已为您创建新用户");
+               accept();
+               loggedUser = u;
+           }
+           else {
+              QMessageBox::information(this, "成功", "登录成功");
+               accept();
+               loggedUser = u;
+           }}
 
 
     }

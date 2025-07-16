@@ -426,6 +426,7 @@ moc_mainwindow.cpp: ../../mainwindow.h \
 		../../addtask_dialog.h \
 		../../reminder.h \
 		../../ring_window.h \
+		../../progressing.h \
 		../../voice_control_window.h \
 		../../voice2task.h \
 		moc_predefs.h \
@@ -490,6 +491,7 @@ main.o: ../../main.cpp ../../mainwindow.h \
 		../../addtask_dialog.h \
 		../../reminder.h \
 		../../ring_window.h \
+		../../progressing.h \
 		../../voice_control_window.h \
 		../../voice2task.h \
 		../../login_dialog.h

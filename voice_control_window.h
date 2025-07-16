@@ -1,6 +1,9 @@
 #ifndef VOICE_CONTROL_WINDOW_H
 #define VOICE_CONTROL_WINDOW_H
-
+#include <QVBoxLayout>
+#include <QDateTime>
+#include <QDir>
+#include <QLabel>
 #include <QWidget>
 #include <QPushButton>
 #include <QProcess>

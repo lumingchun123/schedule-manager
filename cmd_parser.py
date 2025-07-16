@@ -1,10 +1,11 @@
 # Please install OpenAI SDK first: `pip3 install openai`
+# 这个文件是一个命令解析器，用于从自然语言命令中提取任务信息。
 import sys
 from openai import OpenAI
 if __name__ == "__main__":
     client = OpenAI(api_key="sk-c1981f39d7dd417e876d49ae0b12114a", base_url="https://api.deepseek.com")
     cmd_raw = " "
-    current_time = "2025-7-8 17:20"
+    current_time = "2025-7-16 17:20"
     if len(sys.argv)>=2:
         cmd_raw = sys.argv[1]
         current_time = sys.argv[2]

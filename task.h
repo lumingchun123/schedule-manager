@@ -8,16 +8,17 @@
 #include <iostream>
 #include "user.h"
 enum class Priority {
-    HIGH,
-    MEDIUM,
-    LOW
+    LOW=0,
+    MEDIUM=1,
+    HIGH=2
 };
 enum class Category {
-    STUDY,
-    WORK,
-    PERSONAL,
-    HEALTH,
-    OTHER
+
+    WORK=0,
+    PERSONAL=1,
+    STUDY=2,
+    HEALTH=3,
+    OTHER=4
 };
 std::string priorityToString(Priority p);
 std::string categoryToString(Category c);
